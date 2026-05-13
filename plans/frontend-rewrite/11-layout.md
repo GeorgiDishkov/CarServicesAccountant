@@ -1,7 +1,7 @@
 # Prompt: MainLayout + Sidebar + Header (Solid + SCSS Modules)
 
 > **Status**
-> - [ ] Implemented
+> - [x] Implemented
 > - [ ] Visually tested (sidebar navigation, active states, breadcrumbs)
 
 ---

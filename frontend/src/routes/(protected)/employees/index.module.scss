@@ -1,0 +1,69 @@
+.page    { @include flex-col; gap: $space-xl; }
+.loading { @include flex-center; padding: $space-3xl; }
+
+.header {
+  @include flex-between;
+  padding-bottom: $space-lg;
+  border-bottom: 1px solid $color-border-subtle;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-lg;
+
+  @include respond-to('lg') { grid-template-columns: repeat(2, 1fr); }
+  @include respond-to('sm') { grid-template-columns: 1fr; }
+}
+
+.card {
+  @include card-style;
+  padding: $space-lg;
+  @include flex-col;
+  gap: $space-md;
+  transition: $transition-base;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: $shadow-card, 0 8px 32px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.cardTop { @include flex-between; }
+
+.avatar {
+  @include flex-center;
+  width: 48px; height: 48px;
+  border-radius: $radius-full;
+  background: rgba(0, 209, 255, 0.10);
+  border: 2px solid rgba(0, 209, 255, 0.25);
+  color: $color-accent-primary;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.contactInfo { @include flex-col; gap: $space-xs; }
+
+.badge {
+  @include flex-center;
+  display: inline-flex;
+  gap: 5px;
+  padding: 3px 10px;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-wide;
+  line-height: 1;
+  border-radius: $radius-full;
+  white-space: nowrap;
+  border: 1px solid transparent;
+
+  &--accent {
+    background: rgba(0, 209, 255, 0.12);
+    border-color: rgba(0, 209, 255, 0.35);
+    color: $color-accent-primary;
+  }
+  &--neutral { @include status-badge('neutral'); }
+}

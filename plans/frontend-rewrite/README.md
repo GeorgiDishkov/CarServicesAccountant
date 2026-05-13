@@ -3,7 +3,7 @@
 > **New stack:** SolidJS + SolidStart + TanStack Solid Query + **SASS + CSS Modules** + Lucide-Solid.
 > **Visual design preserved 100%** — every SCSS file, variable, mixin, and component style from the old codebase is documented exactly. Only the framework changes.
 >
-> **Progress:** Not started yet. Frontend will be built at `D:\CarServicesAccountant\frontend\` in **Phase 2** (foundation + auth) and **Phase 4** (remaining pages). See [../../BUILD_STATUS.md](../../BUILD_STATUS.md).
+> **Progress:** All 21 prompts implemented at `D:\CarServicesAccountant\frontend\`. Type-check + production build clean, all 10 routes serve 200 in dev. See [../../BUILD_STATUS.md](../../BUILD_STATUS.md).
 
 ---
 

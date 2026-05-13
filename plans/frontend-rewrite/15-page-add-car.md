@@ -1,7 +1,7 @@
 # Prompt: Add Car Page (Solid + SCSS Module)
 
 > **Status**
-> - [ ] Implemented
+> - [x] Implemented
 > - [ ] Visually tested (form sections, mark→model cascade, submit)
 
 ---

@@ -1,0 +1,24 @@
+.text { margin: 0; }
+
+.text--h1      { font-size: $font-size-3xl; font-weight: $font-weight-bold;     letter-spacing: $letter-spacing-tight; line-height: $line-height-tight; }
+.text--h2      { font-size: $font-size-2xl; font-weight: $font-weight-semibold; letter-spacing: $letter-spacing-tight; line-height: $line-height-tight; }
+.text--h3      { font-size: $font-size-xl;  font-weight: $font-weight-semibold; line-height: $line-height-tight; }
+.text--h4      { font-size: $font-size-lg;  font-weight: $font-weight-semibold; }
+.text--body    { font-size: $font-size-base; line-height: $line-height-relaxed; }
+.text--body-sm { font-size: $font-size-sm;  line-height: $line-height-base; }
+.text--label   { @include text-label; }
+.text--caption { font-size: $font-size-xs; }
+.text--value   { font-size: $font-size-2xl; font-weight: $font-weight-bold; letter-spacing: $letter-spacing-tight; line-height: 1; }
+.text--mono    { @include mono; }
+
+.color--primary     { color: $color-text-primary; }
+.color--secondary   { color: $color-text-secondary; }
+.color--muted       { color: $color-text-muted; }
+.color--accent      { color: $color-accent-primary; }
+.color--accent-soft { color: $color-accent-secondary; }
+.color--success     { color: $color-success; }
+.color--warning     { color: $color-warning; }
+.color--error       { color: $color-error; }
+
+.text--truncate  { @include text-truncate; }
+.text--uppercase { text-transform: uppercase; letter-spacing: $letter-spacing-wide; }

@@ -1,0 +1,78 @@
+.page { @include flex-col; gap: $space-xl; }
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-lg;
+
+  @include respond-to('lg') { grid-template-columns: repeat(2, 1fr); }
+  @include respond-to('sm') { grid-template-columns: 1fr; }
+}
+
+.kpiCard {
+  @include card-style;
+  padding: $space-lg;
+  @include flex-col;
+  gap: $space-sm;
+  transition: $transition-base;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-card, $shadow-glow;
+    border-color: $color-border-accent;
+  }
+}
+
+.kpiIcon {
+  @include flex-center;
+  width: 38px; height: 38px;
+  border-radius: $radius-md;
+  flex-shrink: 0;
+
+  &--accent  { background: rgba(0, 209, 255, 0.08);  border: 1px solid rgba(0, 209, 255, 0.15);  color: $color-accent-primary; }
+  &--success { background: rgba(34, 197, 94, 0.08);  border: 1px solid rgba(34, 197, 94, 0.15);  color: $color-success; }
+  &--warning { background: rgba(245, 185, 66, 0.08); border: 1px solid rgba(245, 185, 66, 0.15); color: $color-warning; }
+  &--error   { background: rgba(255, 77, 79, 0.08);  border: 1px solid rgba(255, 77, 79, 0.15);  color: $color-error; }
+}
+
+.kpiLabel { @include text-label; }
+.kpiValue {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.chartCard {
+  @include card-style;
+  padding: $space-lg;
+  @include flex-col;
+  gap: $space-lg;
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: $space-md;
+  height: 180px;
+}
+
+.bar {
+  flex: 1;
+  @include flex-col;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $space-xs;
+  height: 100%;
+}
+
+.barFill {
+  width: 100%;
+  background: linear-gradient(180deg, $color-accent-primary, rgba(0, 209, 255, 0.35));
+  border-radius: $radius-sm $radius-sm 0 0;
+  min-height: 4px;
+  transition: height $transition-slow;
+  box-shadow: 0 0 8px rgba(0, 209, 255, 0.25);
+}
+
+.barLabel { font-size: $font-size-xs; color: $color-text-muted; }

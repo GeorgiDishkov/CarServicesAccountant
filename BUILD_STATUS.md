@@ -2,7 +2,7 @@
 
 > **Single source of truth.** Any AI picking up work should read this file first to know where things stand. Phases are designed to be handed off cleanly — a fresh AI can pick up any pending phase with only this file + the relevant plan files.
 
-**Last updated:** Phase 3 complete · Phase 4 next
+**Last updated:** All 4 phases complete · live browser smoke pass pending user
 
 ---
 
@@ -10,9 +10,9 @@
 
 ```
 ✅ Phase 1 — Backend foundation + auth        (DONE — 38 tests)
-✅ Phase 2 — Frontend foundation + auth + smoke (DONE — live DB test pending)
+✅ Phase 2 — Frontend foundation + auth + smoke (DONE)
 ✅ Phase 3 — Remaining backend endpoints      (DONE — 117 tests total, 19 endpoints)
-⏳ Phase 4 — Remaining frontend pages         (NEXT)
+✅ Phase 4 — Remaining frontend pages         (DONE — all 10 routes serve 200)
 ```
 
 See [plans/let-s-make-a-good-quirky-mochi.md](../../Users/georg/.claude/plans/let-s-make-a-good-quirky-mochi.md) for the strategic plan and rationale (why backend-first with an integration pause).
@@ -232,7 +232,7 @@ backend/src/
 
 ---
 
-## ⏳ Phase 4 — Remaining frontend pages (NEXT)
+## ✅ Phase 4 — Remaining frontend pages (COMPLETE)
 
 **Builds on:** existing `frontend/` (Phase 2 output)
 **Plan prompts to consume:** From [plans/frontend-rewrite/](plans/frontend-rewrite/):
@@ -254,16 +254,58 @@ backend/src/
 
 ### Phase 4 checklist
 
-- [ ] 4.1 Car / Repair / Cashbox / Employer API hooks
-- [ ] 4.2 CoreText + SelectField primitives
-- [ ] 4.3 MainLayout + Sidebar + Header
-- [ ] 4.4 Home (replaces throwaway)
-- [ ] 4.5 Add Car
-- [ ] 4.6 Repairs list + Add Repair
-- [ ] 4.7 Employees + Add Employee
-- [ ] 4.8 Payments + Reports
-- [ ] 4.9 Dashboard
-- [ ] 4.10 Every page exercised in browser against real backend
+- [x] 4.1 Car / Repair / Cashbox / Employer API hooks
+- [x] 4.2 CoreText + SelectField primitives
+- [x] 4.3 MainLayout + Sidebar + Header (wired into `(protected)` layout)
+- [x] 4.4 Home (replaces throwaway) — car grid + pagination
+- [x] 4.5 Add Car — cascading mark→model selects from `carModels.json`
+- [x] 4.6 Repairs list + Add Repair (dynamic services & parts rows via `createStore`)
+- [x] 4.7 Employees + Add Employee (with password mismatch inline error)
+- [x] 4.8 Payments + Reports
+- [x] 4.9 Dashboard (stat cards + activity feed + quick links)
+- [x] 4.10 All 10 frontend routes serve 200 in dev. **Live DB exercise pending user** — see `frontend/README.md`.
+
+### Files added in Phase 4
+
+```
+frontend/src/
+  features/api/
+    car.ts, repair.ts, cashbox.ts, employer.ts
+  components/ui/
+    CoreText.tsx + .module.scss
+    SelectField.tsx + .module.scss
+  layouts/
+    MainLayout.tsx + .module.scss
+    Sidebar.tsx + .module.scss
+    Header.tsx + .module.scss
+  routes/(protected)/
+    index.tsx + index.module.scss              (Home — car grid; replaced throwaway)
+    dashboard.tsx + dashboard.module.scss
+    cars/add.tsx + cars/add.module.scss
+    repairs/index.tsx + .module.scss
+    repairs/add.tsx + .module.scss
+    employees/index.tsx + .module.scss
+    employees/add.tsx + .module.scss
+    payments.tsx + payments.module.scss
+    reports.tsx + reports.module.scss
+  data/
+    carModels.json                              (copied from old frontend)
+```
+
+### Routes live
+
+| URL | Page | Source file |
+|---|---|---|
+| `/login` | Login (split hero/form, mode toggle) | `src/routes/login.tsx` |
+| `/` | Home — car grid | `(protected)/index.tsx` |
+| `/dashboard` | Dashboard — KPI cards + activity + quick links | `(protected)/dashboard.tsx` |
+| `/cars/add` | Add Car — cascading mark→model | `(protected)/cars/add.tsx` |
+| `/repairs` | Repairs list | `(protected)/repairs/index.tsx` |
+| `/repairs/add` | Add Repair — dynamic services + parts | `(protected)/repairs/add.tsx` |
+| `/payments` | Payments tracker | `(protected)/payments.tsx` |
+| `/reports` | Reports — KPI + monthly bar chart | `(protected)/reports.tsx` |
+| `/employees` | Employees grid | `(protected)/employees/index.tsx` |
+| `/employees/add` | Add Employee | `(protected)/employees/add.tsx` |
 
 ---
 

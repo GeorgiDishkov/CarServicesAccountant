@@ -1,0 +1,31 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: $color-bg-primary;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  padding: $space-lg;
+  overflow-y: auto;
+  @include custom-scrollbar;
+
+  @include respond-to('md') { padding: $space-md; }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: $color-bg-overlay;
+  z-index: $z-overlay;
+  backdrop-filter: blur(2px);
+
+  @media (min-width: 1024px) { display: none; }
+}

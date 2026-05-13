@@ -1,7 +1,7 @@
 # Prompt: Repairs Page + Add Repair Page (Solid + SCSS Modules)
 
 > **Status**
-> - [ ] Implemented
+> - [x] Implemented
 > - [ ] Visually tested (list status badges, dynamic services/parts)
 
 ---

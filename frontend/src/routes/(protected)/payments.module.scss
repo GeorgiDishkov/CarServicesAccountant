@@ -1,0 +1,49 @@
+.page    { @include flex-col; gap: $space-xl; }
+.loading { @include flex-center; padding: $space-3xl; }
+
+.header {
+  @include flex-between;
+  padding-bottom: $space-lg;
+  border-bottom: 1px solid $color-border-subtle;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-lg;
+  max-width: 600px;
+  @include respond-to('sm') { grid-template-columns: 1fr; }
+}
+
+.summaryCard {
+  @include card-style;
+  padding: $space-lg;
+  @include flex-start;
+  gap: $space-md;
+}
+
+.summaryIcon {
+  @include flex-center;
+  width: 44px; height: 44px;
+  border-radius: $radius-lg;
+  flex-shrink: 0;
+
+  &--warning { background: rgba(245, 185, 66, 0.10); border: 1px solid rgba(245, 185, 66, 0.25); color: $color-warning; }
+  &--success { background: rgba(34, 197, 94, 0.10);  border: 1px solid rgba(34, 197, 94, 0.25);  color: $color-success; }
+}
+
+.summaryLabel { @include text-label; margin-bottom: $space-xs; }
+.summaryValue { font-size: $font-size-2xl; font-weight: $font-weight-bold; color: $color-text-primary; line-height: 1; }
+
+.section { @include flex-col; gap: $space-md; }
+.list    { @include flex-col; gap: $space-sm; }
+
+.paymentCard {
+  @include card-style;
+  @include flex-between;
+  padding: $space-md $space-lg;
+  gap: $space-md;
+}
+
+.paymentInfo { flex: 1; min-width: 0; }
+.paymentMeta { @include flex-start; gap: $space-md; flex-shrink: 0; }

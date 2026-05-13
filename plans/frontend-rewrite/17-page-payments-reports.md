@@ -1,7 +1,7 @@
 # Prompt: Payments Page + Reports Page (Solid + SCSS Modules)
 
 > **Status**
-> - [ ] Implemented
+> - [x] Implemented
 > - [ ] Visually tested (pending/paid sections, KPI cards, bar chart)
 
 ---

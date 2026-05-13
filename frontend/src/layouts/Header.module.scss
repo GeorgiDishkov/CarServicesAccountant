@@ -1,0 +1,84 @@
+.header {
+  @include flex-between;
+  height: $header-height;
+  padding: 0 $space-lg;
+  background: $color-bg-secondary;
+  border-bottom: 1px solid $color-border-subtle;
+  position: sticky;
+  top: 0;
+  z-index: $z-sticky;
+  flex-shrink: 0;
+  box-shadow: 0 1px 0 $color-border-subtle;
+}
+
+.left  { @include flex-start; gap: $space-md; }
+.right { @include flex-start; gap: $space-sm; }
+
+.title {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.iconBtn {
+  @include flex-center;
+  width: 36px; height: 36px;
+  border-radius: $radius-md;
+  background: transparent;
+  border: 1px solid transparent;
+  color: $color-text-muted;
+  cursor: pointer;
+  transition: $transition-fast;
+
+  &:hover {
+    color: $color-accent-primary;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: $color-border-subtle;
+  }
+}
+
+.center {
+  position: relative;
+  display: none;
+  width: 240px;
+}
+
+@media (min-width: 768px) {
+  .center { display: block; }
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: $color-text-muted;
+}
+
+.searchInput {
+  width: 100%;
+  background: $color-bg-card;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-full;
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  padding: 6px $space-md 6px 36px;
+  outline: none;
+  transition: $transition-fast;
+
+  &::placeholder { color: $color-text-muted; }
+  &:focus { border-color: $color-accent-primary; }
+}
+
+.avatar {
+  @include flex-center;
+  width: 32px; height: 32px;
+  border-radius: $radius-full;
+  background: rgba(0, 209, 255, 0.10);
+  border: 1px solid rgba(0, 209, 255, 0.20);
+  color: $color-accent-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}

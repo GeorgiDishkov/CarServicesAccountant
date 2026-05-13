@@ -1,0 +1,52 @@
+.page    { @include flex-col; gap: $space-xl; }
+.loading { @include flex-center; padding: $space-3xl; }
+
+.header {
+  @include flex-between;
+  padding-bottom: $space-lg;
+  border-bottom: 1px solid $color-border-subtle;
+}
+
+.list { @include flex-col; gap: $space-sm; }
+
+.card {
+  @include card-style;
+  @include flex-between;
+  padding: $space-md $space-lg;
+  gap: $space-md;
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover { border-color: rgba(255, 255, 255, 0.12); transform: translateX(2px); }
+}
+
+.cardLeft  { @include flex-start; gap: $space-md; flex: 1; min-width: 0; }
+.cardRight { @include flex-start; gap: $space-md; flex-shrink: 0; }
+
+.statusIcon {
+  @include flex-center;
+  width: 36px; height: 36px;
+  border-radius: $radius-md;
+  flex-shrink: 0;
+
+  &--done   { background: rgba(34, 197, 94, 0.10);  border: 1px solid rgba(34, 197, 94, 0.25);  color: $color-success; }
+  &--active { background: rgba(245, 185, 66, 0.10); border: 1px solid rgba(245, 185, 66, 0.25); color: $color-warning; }
+}
+
+.badge {
+  @include flex-center;
+  display: inline-flex;
+  gap: 5px;
+  padding: 3px 10px;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-wide;
+  line-height: 1;
+  border-radius: $radius-full;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: $transition-fast;
+
+  &--success { @include status-badge('success'); }
+  &--warning { @include status-badge('warning'); }
+}

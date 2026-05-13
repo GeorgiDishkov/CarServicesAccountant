@@ -1,0 +1,119 @@
+.page { @include flex-col; gap: $space-xl; max-width: 900px; }
+
+.back {
+  @include flex-start;
+  gap: $space-xs;
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  background: none; border: none; cursor: pointer; padding: 0;
+  transition: $transition-fast;
+  width: fit-content;
+  &:hover { color: $color-text-primary; }
+}
+
+.form { @include flex-col; gap: $space-xl; }
+
+.section {
+  @include card-style;
+  padding: $space-lg;
+  @include flex-col;
+  gap: $space-md;
+}
+
+.sectionHeader { @include flex-between; }
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-md;
+  @include respond-to('sm') { grid-template-columns: 1fr; }
+}
+
+.serviceRow { @include flex-start; gap: $space-sm; }
+
+.partRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: $space-sm;
+  align-items: flex-end;
+  @include respond-to('md') { grid-template-columns: 1fr 1fr; }
+}
+
+.textarea {
+  width: 100%;
+  background-color: $color-bg-secondary;
+  border: 1px solid $color-border-base;
+  border-radius: $radius-md;
+  color: $color-text-primary;
+  font-family: $font-sans;
+  font-size: $font-size-base;
+  padding: 10px $space-md;
+  outline: none;
+  box-shadow: $shadow-inset;
+  resize: vertical;
+  min-height: 100px;
+  line-height: $line-height-relaxed;
+  @include custom-scrollbar;
+
+  &::placeholder { color: $color-text-muted; }
+  &:focus {
+    border-color: $color-accent-primary;
+    background-color: $color-bg-card;
+    box-shadow: 0 0 0 3px rgba(0, 209, 255, 0.18), $shadow-inset;
+  }
+}
+
+.checkboxRow { @include flex-start; gap: $space-lg; }
+
+.checkbox {
+  @include flex-start;
+  gap: $space-sm;
+  cursor: pointer;
+  font-size: $font-size-base;
+  color: $color-text-secondary;
+
+  input[type='checkbox'] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid $color-border-base;
+    border-radius: $radius-sm;
+    background: $color-bg-secondary;
+    flex-shrink: 0;
+    cursor: pointer;
+    position: relative;
+
+    &:hover { border-color: $color-accent-primary; }
+    &:checked {
+      background: rgba(0, 209, 255, 0.15);
+      border-color: $color-accent-primary;
+
+      &::after {
+        content: '✓';
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 12px;
+        color: $color-accent-primary;
+        font-weight: bold;
+      }
+    }
+  }
+}
+
+.actions {
+  @include flex-start;
+  justify-content: flex-end;
+  gap: $space-sm;
+}
+
+.errorBanner {
+  background: rgba(255, 77, 79, 0.10);
+  border: 1px solid rgba(255, 77, 79, 0.35);
+  border-radius: $radius-md;
+  padding: $space-sm $space-md;
+  font-size: $font-size-sm;
+  color: $color-error;
+}

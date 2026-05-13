@@ -1,7 +1,7 @@
 # Prompt: Dashboard Page (Solid + SCSS Module)
 
 > **Status**
-> - [ ] Implemented
+> - [x] Implemented
 > - [ ] Visually tested (stat cards, activity, quick links)
 
 ---

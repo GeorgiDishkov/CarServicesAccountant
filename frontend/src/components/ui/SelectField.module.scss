@@ -1,0 +1,127 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  position: relative;
+}
+
+.label    { @include text-label; }
+.required { color: $color-error; margin-left: 2px; }
+
+.trigger {
+  @include flex-between;
+  width: 100%;
+  background-color: $color-bg-secondary;
+  border: 1px solid $color-border-base;
+  border-radius: $radius-md;
+  padding: 10px $space-md;
+  cursor: pointer;
+  transition: $transition-fast;
+  user-select: none;
+  outline: none;
+  box-shadow: $shadow-inset;
+
+  &:hover:not(.trigger--disabled) {
+    border-color: rgba(255, 255, 255, 0.16);
+    background-color: $color-bg-hover;
+  }
+
+  &:focus {
+    border-color: $color-accent-primary;
+    box-shadow: 0 0 0 3px rgba(0, 209, 255, 0.18);
+  }
+
+  &--open     { border-color: $color-accent-primary; background-color: $color-bg-card; }
+  &--disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.triggerLabel {
+  font-size: $font-size-base;
+  color: $color-text-primary;
+  flex: 1;
+  @include text-truncate;
+
+  &--placeholder { color: $color-text-muted; }
+}
+
+.triggerActions { @include flex-start; gap: 4px; flex-shrink: 0; }
+
+.clearBtn {
+  @include flex-center;
+  color: $color-text-muted;
+  transition: $transition-fast;
+  border-radius: $radius-sm;
+  padding: 2px;
+  &:hover { color: $color-text-primary; }
+}
+
+.chevron {
+  color: $color-text-muted;
+  transition: transform $transition-base;
+  flex-shrink: 0;
+  &--open { transform: rotate(180deg); }
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: $color-bg-card;
+  border: 1px solid $color-border-base;
+  border-radius: $radius-md;
+  box-shadow: $shadow-soft;
+  z-index: $z-dropdown;
+  overflow: hidden;
+  animation: dropdown-in 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.searchWrap {
+  padding: $space-sm;
+  border-bottom: 1px solid $color-border-subtle;
+}
+
+.searchInput {
+  width: 100%;
+  background: $color-bg-secondary;
+  border: 1px solid $color-border-base;
+  border-radius: $radius-sm;
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  padding: 6px $space-sm;
+  outline: none;
+
+  &::placeholder { color: $color-text-muted; }
+  &:focus { border-color: $color-accent-primary; }
+}
+
+.options {
+  max-height: 220px;
+  overflow-y: auto;
+  @include custom-scrollbar;
+}
+
+.option {
+  padding: 9px $space-md;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  cursor: pointer;
+  transition: $transition-fast;
+
+  &:hover { background: $color-bg-hover; color: $color-text-primary; }
+  &--selected { color: $color-accent-primary; background: rgba(0, 209, 255, 0.06); }
+}
+
+.empty {
+  padding: $space-md;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  text-align: center;
+}
+
+.error { font-size: $font-size-xs; color: $color-error; }

@@ -1,7 +1,7 @@
 # Prompt: Car API Hooks (TanStack Query)
 
 > **Status**
-> - [ ] Implemented
+> - [x] Implemented
 
 ---
 

@@ -1,7 +1,7 @@
 # Prompt: Home Page (All Cars) — Solid + SCSS Module
 
 > **Status**
-> - [ ] Implemented
+> - [x] Implemented
 > - [ ] Visually tested (list, loading, empty state, pagination)
 
 ---

@@ -1,7 +1,7 @@
 # Prompt: Employees Page + Add Employee Page (Solid + SCSS Modules)
 
 > **Status**
-> - [ ] Implemented
+> - [x] Implemented
 > - [ ] Visually tested (avatar grid, password mismatch error)
 
 ---

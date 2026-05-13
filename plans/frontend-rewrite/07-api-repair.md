@@ -1,7 +1,7 @@
 # Prompt: Repair API Hooks (TanStack Query)
 
 > **Status**
-> - [ ] Implemented
+> - [x] Implemented
 
 ---
 

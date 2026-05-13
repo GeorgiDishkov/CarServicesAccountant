@@ -1,0 +1,47 @@
+.page { @include flex-col; gap: $space-xl; max-width: 800px; }
+
+.back {
+  @include flex-start;
+  gap: $space-xs;
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: $transition-fast;
+  width: fit-content;
+  &:hover { color: $color-text-primary; }
+}
+
+.form { @include flex-col; gap: $space-xl; }
+
+.section {
+  @include card-style;
+  padding: $space-lg;
+  @include flex-col;
+  gap: $space-lg;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-md;
+  @include respond-to('sm') { grid-template-columns: 1fr; }
+}
+
+.actions {
+  @include flex-start;
+  justify-content: flex-end;
+  gap: $space-sm;
+}
+
+.errorBanner {
+  background: rgba(255, 77, 79, 0.10);
+  border: 1px solid rgba(255, 77, 79, 0.35);
+  border-radius: $radius-md;
+  padding: $space-sm $space-md;
+  font-size: $font-size-sm;
+  color: $color-error;
+}

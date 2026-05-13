@@ -1,0 +1,172 @@
+.sidebar {
+  @include flex-col;
+  width: $sidebar-width;
+  min-height: 100vh;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background-color: $color-bg-secondary;
+  border-right: 1px solid $color-border-subtle;
+  overflow: hidden;
+  flex-shrink: 0;
+  z-index: $z-sticky;
+  @include custom-scrollbar;
+
+  // Right-edge cyan glow
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0; right: -1px; bottom: 0;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(0, 209, 255, 0.15) 40%,
+      rgba(0, 209, 255, 0.15) 60%,
+      transparent 100%
+    );
+  }
+}
+
+.brand {
+  @include flex-start;
+  gap: $space-sm;
+  padding: $space-lg $space-md;
+  border-bottom: 1px solid $color-border-subtle;
+  min-height: $header-height;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.brandLogo {
+  @include flex-center;
+  width: 32px; height: 32px;
+  border-radius: $radius-md;
+  background: rgba(0, 209, 255, 0.12);
+  border: 1px solid rgba(0, 209, 255, 0.25);
+  color: $color-accent-primary;
+  flex-shrink: 0;
+}
+
+.brandText { @include flex-col; gap: 2px; line-height: 1; }
+
+.brandName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  letter-spacing: $letter-spacing-tight;
+  white-space: nowrap;
+}
+
+.brandTag {
+  font-size: $font-size-xs;
+  color: $color-accent-primary;
+  letter-spacing: $letter-spacing-wider;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: $space-sm 0;
+  @include custom-scrollbar;
+}
+
+.item {
+  @include flex-start;
+  gap: $space-sm;
+  width: calc(100% - #{$space-sm * 2});
+  margin: 1px $space-sm;
+  padding: 10px $space-sm;
+  border-radius: $radius-md;
+  border: 1px solid transparent;
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: $transition-fast;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  background: none;
+
+  &:hover {
+    color: $color-text-secondary;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: $color-border-subtle;
+  }
+
+  &--active {
+    color: $color-accent-primary;
+    background-color: rgba(0, 209, 255, 0.07);
+    border-color: rgba(0, 209, 255, 0.18);
+
+    .itemIcon {
+      color: $color-accent-primary;
+      filter: drop-shadow(0 0 4px rgba(0, 209, 255, 0.50));
+    }
+  }
+}
+
+.activeBar {
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 2px;
+  border-radius: 0 $radius-full $radius-full 0;
+  background: $color-accent-primary;
+  box-shadow: 0 0 6px rgba(0, 209, 255, 0.60);
+}
+
+.itemIcon {
+  @include flex-center;
+  width: 20px; height: 20px;
+  flex-shrink: 0;
+  transition: $transition-fast;
+}
+
+.itemLabel {
+  flex: 1;
+  white-space: nowrap;
+  @include text-truncate;
+}
+
+.footer {
+  @include flex-start;
+  gap: $space-sm;
+  padding: $space-md;
+  border-top: 1px solid $color-border-subtle;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.avatar {
+  @include flex-center;
+  width: 32px; height: 32px;
+  border-radius: $radius-full;
+  background: rgba(0, 209, 255, 0.10);
+  border: 1px solid rgba(0, 209, 255, 0.20);
+  color: $color-accent-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.userInfo { flex: 1; min-width: 0; }
+
+.userName {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  @include text-truncate;
+}
+
+.userRole {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  @include text-truncate;
+}
