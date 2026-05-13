@@ -9,6 +9,11 @@ import { healthCheck } from './db';
 import { notFound, serverError } from './helpers/response';
 import { extractUser } from './middleware/auth';
 import { authRouter } from './routes/auth';
+import { carRouter } from './routes/car';
+import { repairRouter } from './routes/repair';
+import { repairsRouter } from './routes/repairs';
+import { employersRouter } from './routes/employers';
+import { cashboxRouter } from './routes/cashbox';
 
 export const app = express();
 
@@ -30,8 +35,12 @@ app.get('/', (_req, res) => {
 });
 
 // ── Routes ────────────────────────────────────────
-app.use('/auth', authRouter);
-// app.use('/car', carRouter);
+app.use('/auth',      authRouter);
+app.use('/car',       carRouter);
+app.use('/repair',    repairRouter);
+app.use('/repairs',   repairsRouter);
+app.use('/employers', employersRouter);
+app.use('/cashbox',   cashboxRouter);
 // app.use('/repair', repairRouter);
 // app.use('/repairs', repairsRouter);
 // app.use('/employers', employersRouter);
