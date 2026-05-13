@@ -1,0 +1,137 @@
+.page {
+  display: flex;
+  min-height: 100vh;
+  background: $color-bg-primary;
+}
+
+// ── Left hero ───────────────────────────────────
+.hero {
+  flex: 1;
+  position: relative;
+  background: $color-bg-secondary;
+  border-right: 1px solid $color-border-subtle;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @include respond-to('md') { display: none; }
+}
+
+.heroGrid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(0, 209, 255, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  padding: $space-2xl;
+  @include flex-col;
+  gap: $space-2xl;
+}
+
+.brand { @include flex-start; gap: $space-md; }
+
+.brandIcon {
+  @include flex-center;
+  width: 48px; height: 48px;
+  border-radius: $radius-lg;
+  background: rgba(0, 209, 255, 0.12);
+  border: 1px solid rgba(0, 209, 255, 0.30);
+  color: $color-accent-primary;
+}
+
+.brandName {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.statusBlock {
+  font-family: $font-mono;
+  font-size: $font-size-sm;
+  @include flex-col;
+  gap: $space-xs;
+  color: $color-text-muted;
+  background: rgba(0, 209, 255, 0.04);
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-md;
+  padding: $space-md;
+}
+
+.statusLine { display: flex; gap: $space-md; }
+.statusKey  { color: $color-accent-primary; font-weight: $font-weight-medium; min-width: 32px; }
+
+// ── Right form ──────────────────────────────────
+.formPanel {
+  width: 480px;
+  @include flex-center;
+  padding: $space-2xl;
+
+  @include respond-to('md') { width: 100%; padding: $space-lg; }
+}
+
+.formCard {
+  width: 100%;
+  max-width: 400px;
+  @include flex-col;
+  gap: $space-lg;
+}
+
+.modeToggle {
+  display: flex;
+  background: $color-bg-card;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-md;
+  padding: 3px;
+  gap: 3px;
+}
+
+.modeBtn {
+  flex: 1;
+  padding: $space-sm;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-muted;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: $transition-fast;
+
+  &--active {
+    background: rgba(0, 209, 255, 0.10);
+    border-color: rgba(0, 209, 255, 0.25);
+    color: $color-accent-primary;
+  }
+
+  &:hover:not(.modeBtn--active) { color: $color-text-secondary; }
+}
+
+.title {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.subtitle {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  margin-top: $space-xs;
+}
+
+.form { @include flex-col; gap: $space-md; }
+
+.errorBanner {
+  background: rgba(255, 77, 79, 0.10);
+  border: 1px solid rgba(255, 77, 79, 0.35);
+  border-radius: $radius-md;
+  padding: $space-sm $space-md;
+  font-size: $font-size-sm;
+  color: $color-error;
+}

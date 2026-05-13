@@ -1,0 +1,56 @@
+// ─────────────────────────────────────────────
+// GLOBAL ENTRY — order: variables → maps → mixins → base → utilities
+// ─────────────────────────────────────────────
+
+@use 'variables' as *;
+@use 'maps'      as *;
+@use 'mixins'    as *;
+@use 'base';
+
+// ─────────────────────────────────────────────
+// SPINNER
+// ─────────────────────────────────────────────
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(0, 209, 255, 0.18);
+  border-top-color: $color-accent-primary;
+  border-radius: $radius-full;
+  animation: spin 0.65s linear infinite;
+
+  &--sm { width: 14px; height: 14px; border-width: 1.5px; }
+  &--lg { width: 32px; height: 32px; border-width: 3px; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ─────────────────────────────────────────────
+// EMPTY STATE (minimal — full version in Phase 4)
+// ─────────────────────────────────────────────
+
+.empty-state {
+  @include flex-col-center;
+  padding: $space-3xl $space-xl;
+  gap: $space-md;
+  text-align: center;
+
+  &__icon {
+    @include flex-center;
+    width: 64px;
+    height: 64px;
+    border-radius: $radius-xl;
+    background: rgba(0, 209, 255, 0.06);
+    border: 1px solid rgba(0, 209, 255, 0.12);
+    color: $color-text-muted;
+    svg { width: 28px; height: 28px; opacity: 0.5; }
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+}

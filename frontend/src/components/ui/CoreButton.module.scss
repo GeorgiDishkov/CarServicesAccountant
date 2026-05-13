@@ -1,0 +1,85 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-sm;
+  font-family: $font-sans;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  border-radius: $radius-md;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: $transition-base;
+  position: relative;
+  overflow: hidden;
+  border: none;
+  outline: none;
+
+  // Ripple pseudo
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  &:active::after { opacity: 1; }
+
+  // Disabled
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.38;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  svg { width: 15px; height: 15px; flex-shrink: 0; }
+}
+
+// ── Variants ───────────────────────────────────
+.btn--primary   { @include button-variant('primary'); }
+.btn--secondary { @include button-variant('secondary'); }
+.btn--ghost     { @include button-variant('ghost'); }
+.btn--danger    { @include button-variant('danger'); }
+
+.btn--solid {
+  background: $color-accent-primary;
+  color: $color-text-inverted;
+  border: 1px solid $color-accent-primary;
+  font-weight: $font-weight-semibold;
+
+  &:hover:not(:disabled) {
+    background: $color-accent-secondary;
+    box-shadow: $shadow-glow;
+    transform: translateY(-1px);
+  }
+}
+
+// ── Sizes ──────────────────────────────────────
+.btn--sm { padding: 6px  $space-sm; font-size: $font-size-xs; border-radius: $radius-sm; }
+.btn--md { padding: 9px  $space-md; }
+.btn--lg { padding: 13px $space-xl; font-size: $font-size-md; }
+
+// ── Modifiers ──────────────────────────────────
+.btn--full-width { width: 100%; }
+.btn--loading    { pointer-events: none; }
+
+// ── Loading spinner ────────────────────────────
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(0, 209, 255, 0.25);
+  border-top-color: $color-accent-primary;
+  border-radius: $radius-full;
+  animation: btn-spin 0.65s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+
+.icon { display: inline-flex; align-items: center; }

@@ -102,6 +102,40 @@ describe('POST /auth/register/company', () => {
     expect(res.status).toBe(409);
     expect(res.body.error).toBe('Email already registered');
   });
+
+  it('returns 400 on invalid email format', async () => {
+    const res = await request(app)
+      .post('/auth/register/company')
+      .send({ email: 'not-an-email', username: 'acme', password: 'pass123', rePassword: 'pass123' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBeDefined();
+  });
+
+  it('inserts a cash_boxes row inside the registration transaction', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [] }); // findCompanyByEmail
+    clientQueryMock
+      .mockResolvedValueOnce({})  // BEGIN
+      .mockResolvedValueOnce({
+        rows: [{ id: 'company-2', username: 'acme2', email: 'a2@test.com', password: 'h', role: 'company', created_at: 't', updated_at: 't' }],
+      })  // INSERT company
+      .mockResolvedValueOnce({})  // INSERT cash_box
+      .mockResolvedValueOnce({}); // COMMIT
+
+    const res = await request(app)
+      .post('/auth/register/company')
+      .send({ email: 'a2@test.com', username: 'acme2', password: 'pass123', rePassword: 'pass123' });
+
+    // Sanity: registration should succeed
+    expect(res.status).toBe(201);
+
+    // Verify the cash_boxes INSERT was called with the new company's id
+    const cashBoxCall = clientQueryMock.mock.calls.find(
+      (call) => typeof call[0] === 'string' && /INSERT INTO cash_boxes/i.test(call[0]),
+    );
+    expect(cashBoxCall).toBeDefined();
+    expect(cashBoxCall![1]).toEqual(['company-2']);
+  });
 });
 
 // ─────────────────────────────────────────────
@@ -166,6 +200,33 @@ describe('POST /auth/register (employee)', () => {
 
     expect(res.status).toBe(400);
   });
+
+  it('returns 400 when passwords do not match', async () => {
+    const res = await request(app)
+      .post('/auth/register')
+      .send({
+        email: 'b@c.com', username: 'bob', password: 'pass123', rePassword: 'DIFFERENT',
+        phoneNumber: '555', role: 'employee', companyID: 'c1',
+      });
+
+    expect(res.status).toBe(400);
+  });
+
+  it('returns 409 when employee email is already registered', async () => {
+    queryMock
+      .mockResolvedValueOnce({ rows: [{ id: 'c1', username: 'co', email: 'admin@test.com', password: 'h', role: 'company', created_at: 't', updated_at: 't' }] }) // findCompanyById
+      .mockResolvedValueOnce({ rows: [{ id: 'existing', company_id: 'c1', username: 'taken', email: 'taken@test.com', password: 'h', phone_number: '5', role: 'employee', created_at: 't', updated_at: 't' }] }); // findEmployerByEmail
+
+    const res = await request(app)
+      .post('/auth/register')
+      .send({
+        email: 'taken@test.com', username: 'bob', password: 'pass123', rePassword: 'pass123',
+        phoneNumber: '555', role: 'employee', companyID: 'c1',
+      });
+
+    expect(res.status).toBe(409);
+    expect(res.body.error).toBe('Email already registered');
+  });
 });
 
 // ─────────────────────────────────────────────
@@ -196,6 +257,7 @@ describe('POST /auth/login (employee)', () => {
     expect(res.body.data.company.id).toBe('c1');
     expect(res.body.data.token).toEqual(expect.any(String));
     expect(res.body.data.employer.password).toBeUndefined();
+    expect([res.headers['set-cookie']].flat().join(';')).toMatch(/token=/);
   });
 
   it('returns 404 on unknown email', async () => {
@@ -271,6 +333,17 @@ describe('POST /auth/login/company', () => {
 
     expect(res.status).toBe(401);
   });
+
+  it('returns 404 on unknown company email', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [] }); // findCompanyByEmail → none
+
+    const res = await request(app)
+      .post('/auth/login/company')
+      .send({ email: 'ghost@test.com', password: 'whatever' });
+
+    expect(res.status).toBe(404);
+    expect(res.body.error).toBe('Account not found');
+  });
 });
 
 // ─────────────────────────────────────────────
@@ -282,6 +355,17 @@ describe('POST /auth/logout', () => {
     expect(res.status).toBe(200);
     expect(res.body.data.message).toBe('Signed out successfully');
     // clearCookie sets an expired Set-Cookie header
+    expect([res.headers['set-cookie']].flat().join(';')).toMatch(/token=;/i);
+  });
+
+  it('is idempotent — returns 200 even when a valid token cookie is sent', async () => {
+    const token = require('jsonwebtoken').sign(
+      { id: 'x', role: 'r', companyId: 'c', type: 'employer' },
+      process.env.JWT_SECRET,
+      { expiresIn: '1h' },
+    );
+    const res = await request(app).post('/auth/logout').set('Cookie', `token=${token}`);
+    expect(res.status).toBe(200);
     expect([res.headers['set-cookie']].flat().join(';')).toMatch(/token=;/i);
   });
 });
@@ -335,5 +419,68 @@ describe('GET /auth/protection', () => {
 
     expect(res.status).toBe(401);
     expect(res.body.error).toBe('Account no longer exists');
+  });
+
+  it('returns 200 with type: company for a valid company JWT', async () => {
+    const jwt = require('jsonwebtoken');
+    const token = jwt.sign(
+      { id: 'c1', role: 'company', companyId: 'c1', type: 'company' },
+      process.env.JWT_SECRET,
+      { expiresIn: '1h' },
+    );
+    queryMock.mockResolvedValueOnce({
+      rows: [{ id: 'c1', username: 'acme', email: 'admin@test.com', password: 'h', role: 'company', created_at: 't', updated_at: 't' }],
+    });
+
+    const res = await request(app)
+      .get('/auth/protection')
+      .set('Cookie', `token=${token}`);
+
+    expect(res.status).toBe(200);
+    expect(res.body.data.type).toBe('company');
+    expect(res.body.data.user.id).toBe('c1');
+    expect(res.body.data.user.password).toBeUndefined();
+    expect(res.body.data.token).toEqual(expect.any(String));
+    expect([res.headers['set-cookie']].flat().join(';')).toMatch(/token=/);
+  });
+
+  it('returns 401 on an expired token (distinct from no token)', async () => {
+    const jwt = require('jsonwebtoken');
+    const expired = jwt.sign(
+      { id: 'e1', role: 'employee', companyId: 'c1', type: 'employer' },
+      process.env.JWT_SECRET,
+      { expiresIn: '-10s' },
+    );
+    const res = await request(app)
+      .get('/auth/protection')
+      .set('Cookie', `token=${expired}`);
+
+    expect(res.status).toBe(401);
+    expect(res.body.error).toBe('Authentication required');
+  });
+
+  it('issues a token with a fresh expiry (later than the input token)', async () => {
+    const jwt = require('jsonwebtoken');
+    const oldToken = jwt.sign(
+      { id: 'e1', role: 'employee', companyId: 'c1', type: 'employer' },
+      process.env.JWT_SECRET,
+      { expiresIn: '60s' },
+    );
+    const oldExp = (jwt.decode(oldToken) as any).exp;
+
+    queryMock.mockResolvedValueOnce({
+      rows: [{ id: 'e1', company_id: 'c1', username: 'bob', email: 'bob@test.com', password: 'h', phone_number: '5', role: 'employee', created_at: 't', updated_at: 't' }],
+    });
+
+    // Wait at least 1 second so iat advances (jwt iat is second-precision)
+    await new Promise((r) => setTimeout(r, 1100));
+
+    const res = await request(app)
+      .get('/auth/protection')
+      .set('Cookie', `token=${oldToken}`);
+
+    expect(res.status).toBe(200);
+    const newExp = (jwt.decode(res.body.data.token) as any).exp;
+    expect(newExp).toBeGreaterThan(oldExp);
   });
 });

@@ -1,0 +1,248 @@
+@use 'sass:map';
+@use 'variables' as *;
+@use 'maps' as *;
+
+// ─────────────────────────────────────────────
+// LAYOUT MIXINS
+// ─────────────────────────────────────────────
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@mixin flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-col-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// ─────────────────────────────────────────────
+// SURFACE MIXINS
+// ─────────────────────────────────────────────
+
+@mixin card-style {
+  background-color: $color-bg-card;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card, $shadow-inset;
+}
+
+@mixin glass-effect {
+  background: rgba(17, 28, 51, 0.65);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+@mixin surface-raised {
+  background: $color-bg-secondary;
+  border: 1px solid $color-border-base;
+  border-radius: $radius-md;
+  box-shadow: $shadow-soft;
+}
+
+// ─────────────────────────────────────────────
+// INTERACTION MIXINS
+// ─────────────────────────────────────────────
+
+@mixin hover-effect {
+  transition: $transition-base;
+  &:hover {
+    background-color: $color-bg-hover;
+    transform: translateY(-2px);
+    box-shadow: $shadow-card;
+  }
+}
+
+@mixin hover-glow {
+  transition: $transition-base;
+  &:hover {
+    box-shadow: $shadow-glow;
+    border-color: $color-border-accent;
+  }
+}
+
+@mixin focus-ring {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 209, 255, 0.35);
+}
+
+// ─────────────────────────────────────────────
+// TYPOGRAPHY MIXINS
+// ─────────────────────────────────────────────
+
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin text-label {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-wider;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+@mixin mono {
+  font-family: $font-mono;
+  font-size: $font-size-sm;
+  letter-spacing: $letter-spacing-tight;
+}
+
+// ─────────────────────────────────────────────
+// SCROLLBAR MIXIN
+// ─────────────────────────────────────────────
+
+@mixin custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 209, 255, 0.20) transparent;
+
+  &::-webkit-scrollbar       { width: 4px; height: 4px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 209, 255, 0.20);
+    border-radius: $radius-full;
+    &:hover { background: rgba(0, 209, 255, 0.40); }
+  }
+}
+
+// ─────────────────────────────────────────────
+// STATUS BADGE MIXIN
+// ─────────────────────────────────────────────
+
+@mixin status-badge($type) {
+  $m: map.get($status-colors, $type);
+  background-color: map.get($m, 'bg');
+  border: 1px solid map.get($m, 'border');
+  color: map.get($m, 'text');
+}
+
+// ─────────────────────────────────────────────
+// BUTTON VARIANT MIXIN
+// ─────────────────────────────────────────────
+
+@mixin button-variant($type) {
+  @if $type == 'primary' {
+    background: linear-gradient(135deg, rgba(0, 209, 255, 0.15), rgba(56, 189, 248, 0.10));
+    border: 1px solid $color-border-accent;
+    color: $color-accent-primary;
+    box-shadow: $shadow-inset;
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(0, 209, 255, 0.25), rgba(56, 189, 248, 0.18));
+      box-shadow: $shadow-glow, $shadow-inset;
+      border-color: $color-accent-primary;
+      transform: translateY(-1px);
+    }
+
+    &:active:not(:disabled) {
+      background: rgba(0, 209, 255, 0.10);
+      box-shadow: none;
+      transform: translateY(0);
+    }
+  }
+
+  @if $type == 'secondary' {
+    background: transparent;
+    border: 1px solid $color-border-base;
+    color: $color-text-secondary;
+
+    &:hover:not(:disabled) {
+      border-color: rgba(255, 255, 255, 0.20);
+      color: $color-text-primary;
+      background: $color-bg-hover;
+      transform: translateY(-1px);
+    }
+
+    &:active:not(:disabled) {
+      background: rgba(255, 255, 255, 0.03);
+      transform: translateY(0);
+    }
+  }
+
+  @if $type == 'ghost' {
+    background: transparent;
+    border: 1px solid transparent;
+    color: $color-text-secondary;
+
+    &:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.05);
+      color: $color-text-primary;
+      border-color: $color-border-subtle;
+    }
+
+    &:active:not(:disabled) {
+      background: rgba(255, 255, 255, 0.03);
+    }
+  }
+
+  @if $type == 'danger' {
+    background: rgba(255, 77, 79, 0.12);
+    border: 1px solid rgba(255, 77, 79, 0.35);
+    color: #FF4D4F;
+
+    &:hover:not(:disabled) {
+      background: rgba(255, 77, 79, 0.20);
+      box-shadow: 0 0 12px rgba(255, 77, 79, 0.30);
+      transform: translateY(-1px);
+    }
+
+    &:active:not(:disabled) {
+      background: rgba(255, 77, 79, 0.10);
+      transform: translateY(0);
+    }
+  }
+}
+
+// ─────────────────────────────────────────────
+// DIVIDER
+// ─────────────────────────────────────────────
+
+@mixin divider($direction: horizontal) {
+  @if $direction == horizontal {
+    border: none;
+    border-top: 1px solid $color-border-subtle;
+  } @else {
+    border: none;
+    border-left: 1px solid $color-border-subtle;
+  }
+}
+
+// ─────────────────────────────────────────────
+// RESPONSIVE
+// ─────────────────────────────────────────────
+
+$breakpoints: (
+  'sm':  640px,
+  'md':  768px,
+  'lg':  1024px,
+  'xl':  1280px,
+  '2xl': 1536px,
+);
+
+@mixin respond-to($bp) {
+  $v: map.get($breakpoints, $bp);
+  @media (max-width: $v) { @content; }
+}

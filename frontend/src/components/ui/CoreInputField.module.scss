@@ -1,0 +1,81 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+
+  &--full { width: 100%; }
+
+  &--error {
+    .input { border-color: rgba(255, 77, 79, 0.60) !important; background-color: rgba(255, 77, 79, 0.05) !important; }
+    .label { color: $color-error; }
+  }
+}
+
+.label {
+  @include text-label;
+}
+
+.inputWrap {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  background-color: $color-bg-secondary;
+  border: 1px solid $color-border-base;
+  border-radius: $radius-md;
+  color: $color-text-primary;
+  font-family: $font-sans;
+  font-size: $font-size-base;
+  padding: 10px $space-md;
+  transition: $transition-fast;
+  outline: none;
+  box-shadow: $shadow-inset;
+  appearance: none;
+
+  &::placeholder { color: $color-text-muted; }
+
+  &:hover:not(:disabled):not(:focus) {
+    border-color: rgba(255, 255, 255, 0.16);
+    background-color: $color-bg-hover;
+  }
+
+  &:focus {
+    border-color: $color-accent-primary;
+    background-color: $color-bg-card;
+    box-shadow: 0 0 0 3px rgba(0, 209, 255, 0.18), $shadow-inset;
+  }
+
+  &:disabled { opacity: 0.40; cursor: not-allowed; background-color: $color-bg-primary; }
+
+  &--sm { padding: 7px $space-sm; font-size: $font-size-sm; border-radius: $radius-sm; }
+  &--lg { padding: 13px $space-lg; font-size: $font-size-md; border-radius: $radius-lg; }
+
+  &--has-prefix { padding-left: 40px; }
+  &--has-suffix { padding-right: 40px; }
+  &--error      { border-color: rgba(255, 77, 79, 0.60) !important; }
+}
+
+.prefix, .suffix {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  color: $color-text-muted;
+
+  svg { width: 16px; height: 16px; }
+}
+
+.prefix { left: 0; pointer-events: none; }
+.suffix {
+  right: 0;
+  cursor: pointer;
+  transition: $transition-fast;
+  &:hover { color: $color-text-secondary; }
+}
+
+.hint  { font-size: $font-size-xs; color: $color-text-muted; }
+.error { font-size: $font-size-xs; color: $color-error; }
