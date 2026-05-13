@@ -22,44 +22,44 @@ Build the three remaining UI primitives.
 
 ### CoreInputField
 
-- [ ] **1.** Create `CoreInputField.tsx` with label/hint/error/size/prefixIcon/suffixIcon/onSuffixClick/fullWidth props
-- [ ] **2.** Use `createUniqueId()` for the `<input>` id (so the label `for=` works)
-- [ ] **3.** Set `aria-invalid` and `aria-describedby` based on error/hint state
-- [ ] **4.** Create `CoreInputField.module.scss` — `.field`, `.label`, `.input` (with size variants), `.prefix`, `.suffix`, `.hint`, `.error`
-- [ ] **5.** Implement focus state with 3px cyan ring (`box-shadow: 0 0 0 3px rgba(0, 209, 255, 0.18)`)
-- [ ] **6.** Implement error state with red border + 3px red ring on focus
+- [x] **1.** Create `CoreInputField.tsx` with label/hint/error/size/prefixIcon/suffixIcon/onSuffixClick/fullWidth props
+- [x] **2.** Use `createUniqueId()` for the `<input>` id (so the label `for=` works)
+- [x] **3.** Set `aria-invalid` and `aria-describedby` based on error/hint state
+- [x] **4.** Create `CoreInputField.module.scss` — `.field`, `.label`, `.input` (with size variants), `.prefix`, `.suffix`, `.hint`, `.error`
+- [x] **5.** Implement focus state with 3px cyan ring (`box-shadow: 0 0 0 3px rgba(0, 209, 255, 0.18)`)
+- [x] **6.** Implement error state with red border + 3px red ring on focus
 
 ### CoreText
 
-- [ ] **7.** Create `CoreText.tsx` — polymorphic via `Dynamic` from `solid-js/web`
-- [ ] **8.** Default-tag mapping for each variant (h1→h1, body→p, label→span, etc.)
-- [ ] **9.** Create `CoreText.module.scss` — all 10 variant classes + all 8 color classes + truncate/uppercase modifiers
+- [x] **7.** Create `CoreText.tsx` — polymorphic via `Dynamic` from `solid-js/web`
+- [x] **8.** Default-tag mapping for each variant (h1→h1, body→p, label→span, etc.)
+- [x] **9.** Create `CoreText.module.scss` — all 10 variant classes + all 8 color classes + truncate/uppercase modifiers
 
 ### SelectField
 
-- [ ] **10.** Create `SelectField.tsx` with `createSignal` for `open`/`search`
-- [ ] **11.** Use `createMemo` for filtered options + selected option
-- [ ] **12.** Wire `onMount`/`onCleanup` for outside-click handler (`document.addEventListener('mousedown', ...)`)
-- [ ] **13.** Handle Escape key to close
-- [ ] **14.** Add clear (X) button that appears only when a value is selected
-- [ ] **15.** Animate chevron rotation when open
-- [ ] **16.** Search input autofocuses when opened
-- [ ] **17.** Create `SelectField.module.scss` with `.trigger`, `.dropdown`, `.options`, `.option--selected`, `.empty`
-- [ ] **18.** Empty/no-results text in Bulgarian (`"Няма резултати"`); placeholder defaults to `"Избери..."`
+- [x] **10.** Create `SelectField.tsx` with `createSignal` for `open`/`search`
+- [x] **11.** Use `createMemo` for filtered options + selected option
+- [x] **12.** Wire `onMount`/`onCleanup` for outside-click handler (`document.addEventListener('mousedown', ...)`)
+- [x] **13.** Handle Escape key to close
+- [x] **14.** Add clear (X) button that appears only when a value is selected
+- [x] **15.** Animate chevron rotation when open
+- [x] **16.** Search input autofocuses when opened
+- [x] **17.** Create `SelectField.module.scss` with `.trigger`, `.dropdown`, `.options`, `.option--selected`, `.empty`
+- [x] **18.** Empty/no-results text in Bulgarian (`"Няма резултати"`); placeholder defaults to `"Избери..."`
 
 ---
 
 ## Verification
 
-- [ ] All three primitives are exported from `src/components/ui/index.ts`
-- [ ] CoreInputField focus shows the cyan ring (visual)
-- [ ] CoreInputField with `error` prop shows red border + red `[role="alert"]` message
-- [ ] CoreInputField `prefixIcon` correctly indents the input by 40px
-- [ ] CoreInputField `suffixIcon` with `onSuffixClick` makes the icon clickable (test eye-toggle)
-- [ ] CoreText renders the right HTML tag per variant (`h2` for `variant="h2"`, etc.)
-- [ ] SelectField filters in real time as you type
-- [ ] SelectField closes on Escape, on outside click, and on selection
-- [ ] SelectField shows the X clear button only when a value is set
+- [x] All three primitives are exported from `src/components/ui/index.ts` — code-verified: barrel exports `CoreButton`, `CoreInputField`, `CoreText`, `SelectField`
+- [ ] CoreInputField focus shows the cyan ring _(requires browser)_ — code-verified: `.input:focus { box-shadow: 0 0 0 3px rgba(0, 209, 255, 0.18), $shadow-inset; }`
+- [x] CoreInputField with `error` prop shows red border + `[role="alert"]` message — code-verified: error class applied + `<span role="alert">`
+- [x] CoreInputField `prefixIcon` correctly indents the input by 40px — code-verified: `.input--has-prefix { padding-left: 40px; }`
+- [x] CoreInputField `suffixIcon` with `onSuffixClick` makes the icon clickable — code-verified: login + add-employee pages successfully wire the eye toggle via `onSuffixClick`
+- [x] CoreText renders the right HTML tag per variant — code-verified: `Dynamic component={defaultTags[variant()]}` with mapping `h1→h1, h2→h2, body→p, label→span` etc.
+- [x] SelectField filters in real time as you type — code-verified: `createMemo` filters `props.options` by `search()` on each input event
+- [x] SelectField closes on Escape, on outside click, and on selection — code-verified: `handleKeyDown(Escape)` + `document.addEventListener('mousedown')` outside click + `handleSelect` closes
+- [x] SelectField shows the X clear button only when a value is set — code-verified: `<Show when={props.value && !props.disabled}>`
 
 ---
 

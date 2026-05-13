@@ -22,26 +22,26 @@ Build the employees grid and the add-employee form.
 
 ### EmployeesPage (list)
 
-- [ ] **1.** Create `src/routes/(protected)/employees/index.tsx`
-- [ ] **2.** Call `useEmployers(() => ({}))`
-- [ ] **3.** Spinner during load; empty state with Users icon
-- [ ] **4.** Page header with count + "Добави служител" link button
-- [ ] **5.** Grid layout (3/2/1 cols by breakpoint)
-- [ ] **6.** Each card: avatar circle (first letter, uppercase, cyan border) + role badge + name + email + phone
-- [ ] **7.** Role badge: `badge-accent` for admin/manager, `badge-neutral` for employee/company; labels translated to Bulgarian via `ROLE_LABELS` map
-- [ ] **8.** Create `src/routes/(protected)/employees/index.module.scss`
+- [x] **1.** Create `src/routes/(protected)/employees/index.tsx`
+- [x] **2.** Call `useEmployers(() => ({}))`
+- [x] **3.** Spinner during load; empty state with Users icon
+- [x] **4.** Page header with count + "Добави служител" link button
+- [x] **5.** Grid layout (3/2/1 cols by breakpoint)
+- [x] **6.** Each card: avatar circle (first letter, uppercase, cyan border) + role badge + name + email + phone
+- [x] **7.** Role badge: `badge-accent` for admin/manager, `badge-neutral` for employee/company; labels translated to Bulgarian via `ROLE_LABELS` map
+- [x] **8.** Create `src/routes/(protected)/employees/index.module.scss`
 
 ### AddEmployeePage
 
-- [ ] **9.** Create `src/routes/(protected)/employees/add.tsx`
-- [ ] **10.** Signals for username, phoneNumber, email, role, password, rePassword, showPass, error
-- [ ] **11.** `createMemo` for `passwordMismatch` (used to gate submit + show inline error)
-- [ ] **12.** Wire `useRegisterEmployer()` mutation
-- [ ] **13.** Submit handler pulls `companyID` from `selectCompanyId()`, navigates to `/employees` on success
-- [ ] **14.** Two form sections: Personal info / Access (with eye-toggle on password)
-- [ ] **15.** Confirm-password field shows inline `error` prop when mismatch
-- [ ] **16.** Submit CoreButton is disabled while `passwordMismatch()` is true
-- [ ] **17.** Create `src/routes/(protected)/employees/add.module.scss`
+- [x] **9.** Create `src/routes/(protected)/employees/add.tsx`
+- [x] **10.** Signals for username, phoneNumber, email, role, password, rePassword, showPass, error
+- [x] **11.** `createMemo` for `passwordMismatch` (used to gate submit + show inline error)
+- [x] **12.** Wire `useRegisterEmployer()` mutation
+- [x] **13.** Submit handler pulls `companyID` from `selectCompanyId()`, navigates to `/employees` on success
+- [x] **14.** Two form sections: Personal info / Access (with eye-toggle on password)
+- [x] **15.** Confirm-password field shows inline `error` prop when mismatch
+- [x] **16.** Submit CoreButton is disabled while `passwordMismatch()` is true
+- [x] **17.** Create `src/routes/(protected)/employees/add.module.scss`
 
 ---
 
@@ -49,18 +49,18 @@ Build the employees grid and the add-employee form.
 
 ### EmployeesPage
 
-- [ ] All employers from the API render as cards
-- [ ] Avatar shows uppercase first letter
-- [ ] Admin/manager badges are cyan; employee badges are neutral gray
-- [ ] Cards lift -2px on hover with shadow
+- [ ] All employers from the API render as cards _(requires live DB)_ — code-verified: `<For each={items()}>`
+- [x] Avatar shows uppercase first letter — code-verified: `{emp.username?.[0]?.toUpperCase() ?? '?'}` + CSS `text-transform: uppercase`
+- [x] Admin/manager badges are cyan; employee badges are neutral gray — code-verified: `isAdmin ? badge--accent : badge--neutral`
+- [x] Cards lift -2px on hover with shadow — code-verified in `.card:hover` SCSS
 
 ### AddEmployeePage
 
-- [ ] Passwords mismatch shows "Паролите не съвпадат" inline AND disables submit
-- [ ] Eye toggle reveals/hides password
-- [ ] On success, redirects to `/employees`
-- [ ] Backend errors (e.g. duplicate email) show in the red error banner
-- [ ] `companyID` is auto-populated from the auth store (user doesn't see/edit it)
+- [x] Passwords mismatch shows "Паролите не съвпадат" inline AND disables submit — code-verified: `passwordMismatch` createMemo + `error={passwordMismatch() ? 'Паролите не съвпадат' : undefined}` + `disabled={passwordMismatch()}`
+- [x] Eye toggle reveals/hides password — code-verified: `showPass` signal + `type={showPass() ? 'text' : 'password'}` on both fields
+- [x] On success, redirects to `/employees` — code-verified: `navigate('/employees')` after `mutateAsync`
+- [x] Backend errors (e.g. duplicate email) show in the red error banner — code-verified: `setError` on `ApiError` catch
+- [x] `companyID` is auto-populated from the auth store — code-verified: `companyID: selectCompanyId() ?? ''`
 
 ---
 

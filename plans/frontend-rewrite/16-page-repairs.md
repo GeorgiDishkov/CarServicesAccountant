@@ -22,25 +22,25 @@ Build the repairs list and the add-repair form.
 
 ### RepairsPage (list)
 
-- [ ] **1.** Create `src/routes/(protected)/repairs/index.tsx`
-- [ ] **2.** Call `useRepairs(() => ({ page: 1, limit: 20 }))`
-- [ ] **3.** Show spinner during load, empty state with Wrench icon when no records
-- [ ] **4.** Page header with title, count, "Нова поправка" link button
-- [ ] **5.** Each row: status icon (CheckCircle if finished green, Wrench if active yellow), service text, status badge, price in accent color
-- [ ] **6.** Hover: card border lightens, translates 2px right
-- [ ] **7.** Create `src/routes/(protected)/repairs/index.module.scss`
+- [x] **1.** Create `src/routes/(protected)/repairs/index.tsx`
+- [x] **2.** Call `useRepairs(() => ({ page: 1, limit: 20 }))`
+- [x] **3.** Show spinner during load, empty state with Wrench icon when no records
+- [x] **4.** Page header with title, count, "Нова поправка" link button
+- [x] **5.** Each row: status icon (CheckCircle if finished green, Wrench if active yellow), service text, status badge, price in accent color
+- [x] **6.** Hover: card border lightens, translates 2px right
+- [x] **7.** Create `src/routes/(protected)/repairs/index.module.scss`
 
 ### AddRepairPage
 
-- [ ] **8.** Create `src/routes/(protected)/repairs/add.tsx`
-- [ ] **9.** Top-level signals: carID, worker, labor, note, createDate, endDate, finished, paid, error
-- [ ] **10.** `createStore` for `services: string[]` (init: `['']`) and `parts: PartRow[]` (init: `[]`)
-- [ ] **11.** Add/remove handlers for services and parts using store array index syntax
-- [ ] **12.** Wire `useCreateRepair()` mutation
-- [ ] **13.** Submit handler maps strings → numbers for prices, filters empty service strings, navigates to `/repairs` on success
-- [ ] **14.** Form sections: Basic info / Services (dynamic rows) / Parts (dynamic rows) / Financial + notes
-- [ ] **15.** Checkboxes for finished/paid using global `.checkbox` styles
-- [ ] **16.** Create `src/routes/(protected)/repairs/add.module.scss`
+- [x] **8.** Create `src/routes/(protected)/repairs/add.tsx`
+- [x] **9.** Top-level signals: carID, worker, labor, note, createDate, endDate, finished, paid, error
+- [x] **10.** `createStore` for `services: string[]` (init: `['']`) and `parts: PartRow[]` (init: `[]`)
+- [x] **11.** Add/remove handlers for services and parts using store array index syntax
+- [x] **12.** Wire `useCreateRepair()` mutation
+- [x] **13.** Submit handler maps strings → numbers for prices, filters empty service strings, navigates to `/repairs` on success
+- [x] **14.** Form sections: Basic info / Services (dynamic rows) / Parts (dynamic rows) / Financial + notes
+- [x] **15.** Checkboxes for finished/paid using global `.checkbox` styles
+- [x] **16.** Create `src/routes/(protected)/repairs/add.module.scss`
 
 ---
 
@@ -48,21 +48,21 @@ Build the repairs list and the add-repair form.
 
 ### RepairsPage
 
-- [ ] List renders one row per repair from API
-- [ ] Status icons + badges match (CheckCircle/green = finished, Wrench/yellow = active)
-- [ ] Empty state visible when 0 repairs
-- [ ] "Нова поправка" button navigates to `/repairs/add`
+- [ ] List renders one row per repair from API _(requires live DB)_ — code-verified: `<For each={items()}>`
+- [x] Status icons + badges match — code-verified: `r.finished ? CheckCircle/badge--success : Wrench/badge--warning`
+- [x] Empty state visible when 0 repairs — code-verified: `<Show when={items().length > 0} fallback={empty-state}>`
+- [x] "Нова поправка" button navigates to `/repairs/add` — code-verified: `<A href="/repairs/add">`
 
 ### AddRepairPage
 
-- [ ] Clicking "Add service" appends a new empty input row
-- [ ] Clicking trash icon on a service row removes it (only visible when >1 service)
-- [ ] Same for parts (with three inputs per row: name, our price, client price)
-- [ ] Submitting creates a repair and navigates to `/repairs`
-- [ ] Empty service strings are stripped before sending
-- [ ] Part prices are sent as numbers, not strings
-- [ ] Cancel button returns to previous page
-- [ ] Page max-width 900px
+- [x] Clicking "Add service" appends a new empty input row — code-verified: `addService = () => setServices(services.length, '')`
+- [x] Clicking trash icon on a service row removes it (only visible when >1 service) — code-verified: `<Show when={services.length > 1}>` + `removeService`
+- [x] Same for parts (three inputs per row: name, our price, client price) — code-verified: parts uses createStore + identical add/remove pattern; partRow grid has 3 inputs + remove btn
+- [ ] Submitting creates a repair and navigates to `/repairs` _(requires live DB)_ — code-verified: `navigate('/repairs')` after `mutateAsync`
+- [x] Empty service strings are stripped before sending — code-verified: `service: services.filter(Boolean)`
+- [x] Part prices are sent as numbers, not strings — code-verified: `servicePrice: Number(p.servicePrice)`, `clientPrice: Number(p.clientPrice)`
+- [x] Cancel button returns to previous page — code-verified: `onClick={() => navigate(-1)}`
+- [x] Page max-width 900px — code-verified: `.page { max-width: 900px; }`
 
 ---
 

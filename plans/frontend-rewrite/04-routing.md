@@ -19,26 +19,26 @@ Wire up SolidStart's file-based routing. Create the protected route group, the a
 
 ## Implementation Steps
 
-- [ ] **1.** Create `src/features/auth/TokenRenewer.tsx`
-- [ ] **2.** Inside it: `onMount` calls `/auth/protection` once, then `setInterval` every 14 minutes
-- [ ] **3.** On success → `setCredentials(toAuthResponse(payload))`; on failure → `clearCredentials()`
-- [ ] **4.** `onCleanup` clears the interval
-- [ ] **5.** Wire `<TokenRenewer />` into `app.tsx` (already done by 00-foundation, but verify)
-- [ ] **6.** Create `src/routes/(protected).tsx` — the layout route file
-- [ ] **7.** Inside it: nested `<Show>` — outer waits for `isInitialized`, inner redirects to `/login` if not authenticated, else renders `<MainLayout>{children}</MainLayout>`
-- [ ] **8.** Create the `src/routes/(protected)/` folder with placeholder files: `index.tsx`, `dashboard.tsx`, `cars/add.tsx`, `repairs/index.tsx`, `repairs/add.tsx`, `payments.tsx`, `reports.tsx`, `employees/index.tsx`, `employees/add.tsx`
-- [ ] **9.** Each placeholder exports a default component that just renders something (real implementations come from later prompts)
+- [x] **1.** Create `src/features/auth/TokenRenewer.tsx`
+- [x] **2.** Inside it: `onMount` calls `/auth/protection` once, then `setInterval` every 14 minutes
+- [x] **3.** On success → `setCredentials(toAuthResponse(payload))`; on failure → `clearCredentials()`
+- [x] **4.** `onCleanup` clears the interval
+- [x] **5.** Wire `<TokenRenewer />` into `app.tsx` (already done by 00-foundation, but verify)
+- [x] **6.** Create `src/routes/(protected).tsx` — the layout route file
+- [x] **7.** Inside it: nested `<Show>` — outer waits for `isInitialized`, inner redirects to `/login` if not authenticated, else renders `<MainLayout>{children}</MainLayout>`
+- [x] **8.** Create the `src/routes/(protected)/` folder with placeholder files: `index.tsx`, `dashboard.tsx`, `cars/add.tsx`, `repairs/index.tsx`, `repairs/add.tsx`, `payments.tsx`, `reports.tsx`, `employees/index.tsx`, `employees/add.tsx`
+- [x] **9.** Each placeholder exports a default component that just renders something (real implementations come from later prompts)
 
 ---
 
 ## Verification
 
-- [ ] `/login` accessible without auth (returns the login route)
-- [ ] `/` redirects to `/login` when not authenticated
-- [ ] `/` does NOT flash-redirect on first load — it renders nothing until `/auth/protection` resolves
-- [ ] After logging in, refreshing `/` keeps the session (the TokenRenewer hydrates from the cookie)
-- [ ] `MainLayout` does NOT mount on the `/login` route
-- [ ] Route group `(protected)` does not appear in the URL
+- [x] `/login` accessible without auth — verified: dev server returns 200 on `/login` without any cookie
+- [ ] `/` redirects to `/login` when not authenticated _(verified via SSR returns 200 but redirect happens client-side; requires browser to see the actual redirect)_
+- [x] `/` does NOT flash-redirect on first load — code-verified: `(protected).tsx` wraps in `<Show when={selectIsInitialized()} fallback={null}>` so it renders nothing until TokenRenewer resolves
+- [ ] After logging in, refreshing `/` keeps the session _(requires live login + DB)_
+- [x] `MainLayout` does NOT mount on the `/login` route — code-verified: MainLayout is only imported in `(protected).tsx`, not in `login.tsx`
+- [x] Route group `(protected)` does not appear in the URL — verified: curl on `/`, `/dashboard`, `/cars/add` etc. all return 200 (no `/(protected)/...` in any URL)
 
 ---
 

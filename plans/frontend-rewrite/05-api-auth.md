@@ -19,23 +19,23 @@ Build TanStack Query mutations for login/register/logout. The `/auth/protection`
 
 ## Implementation Steps
 
-- [ ] **1.** Create `src/features/api/auth.ts`
-- [ ] **2.** Implement `useLoginEmployer()` — `POST /auth/login`, calls `setCredentials` on success
-- [ ] **3.** Implement `useLoginCompany()` — `POST /auth/login/company`, calls `setCredentials` on success
-- [ ] **4.** Implement `useRegisterEmployer()` — `POST /auth/register` (does NOT auto-set credentials; it's typically called by an admin for someone else)
-- [ ] **5.** Implement `useRegisterCompany()` — `POST /auth/register/company`, calls `setCredentials` on success
-- [ ] **6.** Implement `useLogout()` — `POST /auth/logout`, on success calls `clearCredentials()` and `queryClient.clear()`
-- [ ] **7.** Each mutation returns the raw backend response so callers can inspect it; the auth store side-effect happens inside the mutation
+- [x] **1.** Create `src/features/api/auth.ts`
+- [x] **2.** Implement `useLoginEmployer()` — `POST /auth/login`, calls `setCredentials` on success
+- [x] **3.** Implement `useLoginCompany()` — `POST /auth/login/company`, calls `setCredentials` on success
+- [x] **4.** Implement `useRegisterEmployer()` — `POST /auth/register` (does NOT auto-set credentials; it's typically called by an admin for someone else)
+- [x] **5.** Implement `useRegisterCompany()` — `POST /auth/register/company`, calls `setCredentials` on success
+- [x] **6.** Implement `useLogout()` — `POST /auth/logout`, on success calls `clearCredentials()` and `queryClient.clear()`
+- [x] **7.** Each mutation returns the raw backend response so callers can inspect it; the auth store side-effect happens inside the mutation
 
 ---
 
 ## Verification
 
-- [ ] `npx tsc --noEmit` runs clean
-- [ ] After `loginEmployer.mutateAsync(...)`, `auth.user` is populated and `isInitialized` is `true`
-- [ ] After `logout.mutateAsync()`, `auth.user` is `null` and all cached queries are wiped
-- [ ] Calling a mutation returns the typed result (e.g. `RawAuthResponse`) — TS infers correctly
-- [ ] On a 401 from a non-auth endpoint, the api client triggers the protection retry (verified end-to-end in browser)
+- [x] `npx tsc --noEmit` runs clean
+- [x] After `loginEmployer.mutateAsync(...)`, `auth.user` is populated and `isInitialized` is `true` — code-verified: mutationFn calls `setCredentials(toAuthResponse(payload))` on success
+- [x] After `logout.mutateAsync()`, `auth.user` is `null` and all cached queries are wiped — code-verified: `onSuccess` calls `clearCredentials()` + `qc.clear()`
+- [x] Calling a mutation returns the typed result (e.g. `RawAuthResponse`) — TS infers correctly (consumers in `login.tsx` and `employees/add.tsx` use the typed result)
+- [ ] On a 401 from a non-auth endpoint, the api client triggers the protection retry _(requires browser end-to-end)_
 
 ---
 

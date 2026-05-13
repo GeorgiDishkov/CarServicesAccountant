@@ -20,31 +20,31 @@ Build the add-car form. Three sections: owner, vehicle, build info. Mark → mod
 
 ## Implementation Steps
 
-- [ ] **1.** Copy `old/Frontend/src/data/carModels.json` to `frontend/src/data/carModels.json` verbatim
-- [ ] **2.** Create `src/routes/(protected)/cars/add.tsx`
-- [ ] **3.** Signals for each form field (owner, phoneNumber, carMark, carModel, carNumber, buildDate, carVIN, error)
-- [ ] **4.** Build `markOptions` from carModels (top-level make names)
-- [ ] **5.** `modelOptions` is a `createMemo` that filters carModels by current `carMark()`
-- [ ] **6.** When carMark changes, reset carModel to empty
-- [ ] **7.** Wire `useCreateCar()` mutation; submit handler navigates to `/` on success
-- [ ] **8.** Back button (chevron + "Назад") that calls `navigate(-1)`
-- [ ] **9.** 3 form sections (Owner / Vehicle / Build info) each in a `.section` card
-- [ ] **10.** Cancel + Submit buttons in `.actions` row
-- [ ] **11.** Error banner if mutation fails
-- [ ] **12.** Create `src/routes/(protected)/cars/add.module.scss`
+- [x] **1.** Copy `old/Frontend/src/data/carModels.json` to `frontend/src/data/carModels.json` verbatim
+- [x] **2.** Create `src/routes/(protected)/cars/add.tsx`
+- [x] **3.** Signals for each form field (owner, phoneNumber, carMark, carModel, carNumber, buildDate, carVIN, error)
+- [x] **4.** Build `markOptions` from carModels (top-level make names)
+- [x] **5.** `modelOptions` is a `createMemo` that filters carModels by current `carMark()`
+- [x] **6.** When carMark changes, reset carModel to empty
+- [x] **7.** Wire `useCreateCar()` mutation; submit handler navigates to `/` on success
+- [x] **8.** Back button (chevron + "Назад") that calls `navigate(-1)`
+- [x] **9.** 3 form sections (Owner / Vehicle / Build info) each in a `.section` card
+- [x] **10.** Cancel + Submit buttons in `.actions` row
+- [x] **11.** Error banner if mutation fails
+- [x] **12.** Create `src/routes/(protected)/cars/add.module.scss`
 
 ---
 
 ## Verification
 
-- [ ] Mark select shows all makes from carModels.json
-- [ ] Selecting a mark populates the model select with that make's models only
-- [ ] Changing mark clears the model selection
-- [ ] Model select is disabled until a mark is chosen
-- [ ] Submitting saves and redirects to `/`
-- [ ] Backend validation errors (e.g. duplicate carNumber) appear in the error banner
-- [ ] Page max-width is 800px (form doesn't sprawl on wide screens)
-- [ ] Two-column form rows collapse to one column on mobile
+- [x] Mark select shows all makes from carModels.json — code-verified: `markOptions = carModels.map((m) => ({ value: m.make, label: m.make }))`
+- [x] Selecting a mark populates the model select with that make's models only — code-verified: `modelOptions` createMemo filters carModels by current `carMark()`
+- [x] Changing mark clears the model selection — code-verified: `onChange={(v) => { setCarMark(v); setCarModel(''); }}`
+- [x] Model select is disabled until a mark is chosen — code-verified: `disabled={!carMark()}`
+- [ ] Submitting saves and redirects to `/` _(requires live DB)_ — code-verified: `navigate('/')` after successful mutation
+- [ ] Backend validation errors appear in the error banner _(requires live DB)_ — code-verified: `setError` on ApiError catch
+- [x] Page max-width is 800px — code-verified: `.page { max-width: 800px; }`
+- [x] Two-column form rows collapse to one column on mobile — code-verified: `.grid2 { @include respond-to('sm') { grid-template-columns: 1fr; } }`
 
 ---
 

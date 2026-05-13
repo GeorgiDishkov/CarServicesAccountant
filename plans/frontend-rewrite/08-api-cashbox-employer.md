@@ -19,23 +19,23 @@ Build TanStack Solid Query hooks for cashbox and employer endpoints.
 
 ## Implementation Steps
 
-- [ ] **1.** Create `src/features/api/cashbox.ts`
-- [ ] **2.** Implement `useCashbox(id)` — `GET /cashbox/:id`, gated when id is truthy
-- [ ] **3.** Implement `useUpdateCashbox()` — `PATCH /cashbox/:id`, invalidates `['cashbox', id]`
-- [ ] **4.** Create `src/features/api/employer.ts`
-- [ ] **5.** Implement `useEmployers(params)` — `GET /employers?page=...&limit=...`
-- [ ] **6.** Implement `useEmployer(empId)` — `GET /employers/:empId`
-- [ ] **7.** Implement `useUpdateEmployer()` — `PATCH /employers/:employerID`, invalidates `['employers']` and `['employers', id]`
-- [ ] **8.** Implement `useDeleteEmployer()` — `DELETE /employers/:employerID`
+- [x] **1.** Create `src/features/api/cashbox.ts`
+- [x] **2.** Implement `useCashbox(id)` — `GET /cashbox/:id`, gated when id is truthy
+- [x] **3.** Implement `useUpdateCashbox()` — `PATCH /cashbox/:id`, invalidates `['cashbox', id]`
+- [x] **4.** Create `src/features/api/employer.ts`
+- [x] **5.** Implement `useEmployers(params)` — `GET /employers?page=...&limit=...`
+- [x] **6.** Implement `useEmployer(empId)` — `GET /employers/:empId`
+- [x] **7.** Implement `useUpdateEmployer()` — `PATCH /employers/:employerID`, invalidates `['employers']` and `['employers', id]`
+- [x] **8.** Implement `useDeleteEmployer()` — `DELETE /employers/:employerID`
 
 ---
 
 ## Verification
 
-- [ ] `npx tsc --noEmit` runs clean
-- [ ] Both files compile and export hooks correctly
-- [ ] `useCashbox(() => null)` does not fire a request (`enabled` guard works)
-- [ ] Updating an employer triggers a refetch of the employers list
+- [x] `npx tsc --noEmit` runs clean
+- [x] Both files compile and export hooks correctly — used in `reports.tsx` and `employees/index.tsx`
+- [x] `useCashbox(() => null)` does not fire a request — code-verified: `enabled: !!id()`
+- [ ] Updating an employer triggers a refetch of the employers list _(requires live DB)_ — code-verified: `useUpdateEmployer.onSuccess` calls `qc.invalidateQueries({ queryKey: ['employers'] })`
 
 ---
 

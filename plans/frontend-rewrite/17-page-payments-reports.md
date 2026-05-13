@@ -22,24 +22,24 @@ Build the payments tracker and the financial reports page.
 
 ### PaymentsPage
 
-- [ ] **1.** Create `src/routes/(protected)/payments.tsx`
-- [ ] **2.** Call `useRepairs(() => ({ limit: 100 }))` to get repairs
-- [ ] **3.** Derive: `pending = finished && !paid`, `paid = paid`
-- [ ] **4.** Wire `useFinishRepair()` mutation
-- [ ] **5.** Two summary cards at top (Чакат плащане / Платени) with counts + colored icons
-- [ ] **6.** Pending list: card per row with service name, price in accent, "Маркирай като платено" CoreButton
-- [ ] **7.** Clicking the button calls `finishRepair` with `paid: true, finished: true, endDate: now`
-- [ ] **8.** Empty state when no pending payments (CheckCircle icon + "Всички плащания са наредени")
-- [ ] **9.** Create `src/routes/(protected)/payments.module.scss`
+- [x] **1.** Create `src/routes/(protected)/payments.tsx`
+- [x] **2.** Call `useRepairs(() => ({ limit: 100 }))` to get repairs
+- [x] **3.** Derive: `pending = finished && !paid`, `paid = paid`
+- [x] **4.** Wire `useFinishRepair()` mutation
+- [x] **5.** Two summary cards at top (Чакат плащане / Платени) with counts + colored icons
+- [x] **6.** Pending list: card per row with service name, price in accent, "Маркирай като платено" CoreButton
+- [x] **7.** Clicking the button calls `finishRepair` with `paid: true, finished: true, endDate: now`
+- [x] **8.** Empty state when no pending payments (CheckCircle icon + "Всички плащания са наредени")
+- [x] **9.** Create `src/routes/(protected)/payments.module.scss`
 
 ### ReportsPage
 
-- [ ] **10.** Create `src/routes/(protected)/reports.tsx`
-- [ ] **11.** Pull `cashBoxId` from auth store, call `useCashbox(selectCashBoxId)`
-- [ ] **12.** Build 4 KPI cards (Приходи / Печалба / Ремонти / Разходи) — each with colored icon variant
-- [ ] **13.** Add the mock monthly bar chart (6 months) — replace with real data later
-- [ ] **14.** Bars use linear-gradient cyan → cyan-soft, with min height 4px and a glow shadow
-- [ ] **15.** Create `src/routes/(protected)/reports.module.scss`
+- [x] **10.** Create `src/routes/(protected)/reports.tsx`
+- [x] **11.** Pull `cashBoxId` from auth store, call `useCashbox(selectCashBoxId)`
+- [x] **12.** Build 4 KPI cards (Приходи / Печалба / Ремонти / Разходи) — each with colored icon variant
+- [x] **13.** Add the mock monthly bar chart (6 months) — replace with real data later
+- [x] **14.** Bars use linear-gradient cyan → cyan-soft, with min height 4px and a glow shadow
+- [x] **15.** Create `src/routes/(protected)/reports.module.scss`
 
 ---
 
@@ -47,16 +47,16 @@ Build the payments tracker and the financial reports page.
 
 ### Payments
 
-- [ ] Summary counts match (pending = finished+unpaid; paid = paid)
-- [ ] Clicking "Mark paid" updates the repair via API and the list refreshes
-- [ ] Empty state appears once all pending are cleared
-- [ ] Price column shows in cyan accent
+- [x] Summary counts match — code-verified: `pending = r.finished && !r.paid`, `paid = r.paid`
+- [ ] Clicking "Mark paid" updates the repair via API and the list refreshes _(requires live DB)_ — code-verified: calls `finishRepair` with `paid: true, finished: true, endDate: now`; tag invalidation triggers refetch
+- [x] Empty state appears once all pending are cleared — code-verified: `<Show when={pending().length > 0} fallback={empty-state}>`
+- [x] Price column shows in cyan accent — code-verified: `<CoreText variant="body" color="accent">`
 
 ### Reports
 
-- [ ] All 4 KPI cards render with the right icon colors (accent/success/warning/error)
-- [ ] Bar chart heights are proportional to values (taller bar = higher month)
-- [ ] Cards hover with the cyan glow shadow
+- [x] All 4 KPI cards render with the right icon colors — code-verified: `kpis()` returns 4 entries with `accent/success/warning/error` color keys; `.kpiIcon--{color}` SCSS class sets the right background/border/text colors
+- [x] Bar chart heights are proportional to values — code-verified: `height: ${(m.value / maxVal) * 100}%`
+- [x] Cards hover with the cyan glow shadow — code-verified in `.kpiCard:hover` SCSS
 
 ---
 

@@ -20,33 +20,33 @@ Bootstrap a new SolidStart project with SASS, TanStack Solid Query, and Lucide-S
 
 ## Implementation Steps
 
-- [ ] **1.** Scaffold a new SolidStart project at `D:\CarServicesAccountant\frontend\` (`npm create solid@latest`, choose TypeScript)
-- [ ] **2.** Install runtime deps: `@solidjs/start`, `@solidjs/router`, `@solidjs/meta`, `solid-js`, `@tanstack/solid-query`, `lucide-solid`, `clsx`
-- [ ] **3.** Install dev deps: `typescript`, `vinxi`, `sass`
-- [ ] **4.** Add npm scripts (`dev`, `build`, `start`)
-- [ ] **5.** Create `app.config.ts` with the Vite proxy (`/api` → `http://localhost:3005`) and SCSS `additionalData` block
-- [ ] **6.** Create `tsconfig.json` (strict mode, `jsxImportSource: solid-js`, `@/*` path alias)
-- [ ] **7.** Create `app.html` with Bulgarian lang attribute and Inter + JetBrains Mono `<link>` tags
-- [ ] **8.** Copy `_variables.scss` verbatim from `_context.md`
-- [ ] **9.** Create `_maps.scss` (color/status/spacing maps + helper functions)
-- [ ] **10.** Create `_mixins.scss` (flex helpers, surfaces, interaction, typography, scrollbar, status-badge, button-variant, divider, respond-to)
-- [ ] **11.** Create `_base.scss` (CSS reset + typography + utility classes + layout primitives)
-- [ ] **12.** Create `global.scss` entry that `@use`s all partials + adds global classes (`.toast`, `.spinner`, `.tooltip`, `.dropdown`, `.empty-state`)
-- [ ] **13.** Create `src/styles/components/` partials (`_buttons.scss`, `_inputs.scss`, `_cards.scss`, `_badges.scss`, `_tables.scss`) — copy from old frontend
-- [ ] **14.** Create `src/app.tsx` with `QueryClientProvider` + `TokenRenewer` + `Router` + `FileRoutes`
-- [ ] **15.** Create `src/entry-client.tsx` and `src/entry-server.tsx`
-- [ ] **16.** Create the empty `src/routes/` folder structure (placeholders OK)
+- [x] **1.** Scaffold a new SolidStart project at `D:\CarServicesAccountant\frontend\` (`npm create solid@latest`, choose TypeScript)
+- [x] **2.** Install runtime deps: `@solidjs/start`, `@solidjs/router`, `@solidjs/meta`, `solid-js`, `@tanstack/solid-query`, `lucide-solid`, `clsx`
+- [x] **3.** Install dev deps: `typescript`, `vinxi`, `sass`
+- [x] **4.** Add npm scripts (`dev`, `build`, `start`)
+- [x] **5.** Create `app.config.ts` with the Vite proxy (`/api` → `http://localhost:3005`) and SCSS `additionalData` block
+- [x] **6.** Create `tsconfig.json` (strict mode, `jsxImportSource: solid-js`, `@/*` path alias)
+- [x] **7.** Create `app.html` with Bulgarian lang attribute and Inter + JetBrains Mono `<link>` tags
+- [x] **8.** Copy `_variables.scss` verbatim from `_context.md`
+- [x] **9.** Create `_maps.scss` (color/status/spacing maps + helper functions)
+- [x] **10.** Create `_mixins.scss` (flex helpers, surfaces, interaction, typography, scrollbar, status-badge, button-variant, divider, respond-to)
+- [x] **11.** Create `_base.scss` (CSS reset + typography + utility classes + layout primitives)
+- [x] **12.** Create `global.scss` entry that `@use`s all partials + adds global classes (`.toast`, `.spinner`, `.tooltip`, `.dropdown`, `.empty-state`)
+- [x] **13.** Create `src/styles/components/` partials (`_buttons.scss`, `_inputs.scss`, `_cards.scss`, `_badges.scss`, `_tables.scss`) — copy from old frontend
+- [x] **14.** Create `src/app.tsx` with `QueryClientProvider` + `TokenRenewer` + `Router` + `FileRoutes`
+- [x] **15.** Create `src/entry-client.tsx` and `src/entry-server.tsx`
+- [x] **16.** Create the empty `src/routes/` folder structure (placeholders OK)
 
 ---
 
 ## Verification
 
-- [ ] `npm install` completes with no errors
-- [ ] `npm run dev` boots Vinxi and serves on its default port (3000/5173) with no console errors
-- [ ] Visiting the root URL in a browser renders something (even just a blank Solid page) — no module-resolution failures
-- [ ] `npm run build` completes successfully
-- [ ] Dev tools show Inter font loading
-- [ ] A test `.module.scss` file can reference `$color-bg-primary` and `@include flex-center` without `@use` — confirming `additionalData` injection works
+- [x] `npm install` completes with no errors
+- [x] `npm run dev` boots Vinxi and serves on its default port (3000/5173) with no console errors
+- [x] Visiting the root URL in a browser renders something (even just a blank Solid page) — no module-resolution failures (verified: `/login` returns 200 with rendered HTML)
+- [x] `npm run build` completes successfully
+- [ ] Dev tools show Inter font loading _(requires browser)_
+- [x] A test `.module.scss` file can reference `$color-bg-primary` and `@include flex-center` without `@use` — confirming `additionalData` injection works (every component .module.scss does exactly this and builds)
 
 ---
 

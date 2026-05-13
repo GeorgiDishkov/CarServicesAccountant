@@ -20,25 +20,25 @@ Build the dashboard. 4 KPI stat cards, recent activity feed, quick action links.
 
 ## Implementation Steps
 
-- [ ] **1.** Create `src/routes/(protected)/dashboard.tsx`
-- [ ] **2.** Call `useCars`, `useRepairs`, `useEmployers` with minimal params to get totals
-- [ ] **3.** Derive stat values: total cars, active repairs (`!finished`), pending payments (`finished && !paid`), employees count
-- [ ] **4.** Build 4-card grid: each card has icon box, label, value; "В ремонт" card has accent border + glow
-- [ ] **5.** Two-column layout below: recent repairs list (left, wider) + quick links (right, 360px fixed)
-- [ ] **6.** Recent repairs: top 5 from `repairs.data`, dot indicator (green if finished, pulsing yellow if not)
-- [ ] **7.** Quick links: 4 buttons (Добави кола / Нов ремонт / Добави служител / Отчети) with Lucide icons + animated arrow on hover
-- [ ] **8.** Create `src/routes/(protected)/dashboard.module.scss`
+- [x] **1.** Create `src/routes/(protected)/dashboard.tsx`
+- [x] **2.** Call `useCars`, `useRepairs`, `useEmployers` with minimal params to get totals
+- [x] **3.** Derive stat values: total cars, active repairs (`!finished`), pending payments (`finished && !paid`), employees count
+- [x] **4.** Build 4-card grid: each card has icon box, label, value; "В ремонт" card has accent border + glow
+- [x] **5.** Two-column layout below: recent repairs list (left, wider) + quick links (right, 360px fixed)
+- [x] **6.** Recent repairs: top 5 from `repairs.data`, dot indicator (green if finished, pulsing yellow if not)
+- [x] **7.** Quick links: 4 buttons (Добави кола / Нов ремонт / Добави служител / Отчети) with Lucide icons + animated arrow on hover
+- [x] **8.** Create `src/routes/(protected)/dashboard.module.scss`
 
 ---
 
 ## Verification
 
-- [ ] All 4 stat cards render
-- [ ] "В ремонт" card has the cyan accent border + cyan-glow text shadow on its value
-- [ ] Cards lift on hover with the cyan-glow shadow
-- [ ] Recent repairs section shows 5 most recent rows (or empty if no data)
-- [ ] Quick link arrow icon translates 2px right on hover, becomes cyan
-- [ ] Activity dot pulses for in-progress repairs (yellow); stays solid for finished (green)
+- [x] All 4 stat cards render — code-verified: `statCards()` returns 4 items in `<For>` loop
+- [x] "В ремонт" card has the cyan accent border + cyan-glow text shadow on its value — code-verified: `accent: true` on the В ремонт entry, `statCard--accent` + `statValue--accent` classes set the border + glow
+- [x] Cards lift on hover with the cyan-glow shadow — code-verified in `.statCard:hover` SCSS
+- [ ] Recent repairs section shows 5 most recent rows _(requires live DB)_ — code-verified: `<For each={allRepairs().slice(0, 5)}>`
+- [x] Quick link arrow icon translates 2px right on hover, becomes cyan — code-verified in `.quickLink:hover .quickArrow` SCSS
+- [x] Activity dot pulses for in-progress repairs (yellow); stays solid for finished (green) — code-verified: `.activityDot--warning` animates `dot-pulse`, `.activityDot--success` has solid bg + box-shadow
 
 ---
 

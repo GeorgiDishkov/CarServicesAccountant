@@ -22,42 +22,42 @@ Build the app shell. Sticky sidebar (240px) on the left, sticky header (60px) on
 
 ### MainLayout
 
-- [ ] **1.** Create `src/layouts/MainLayout.tsx` with a `sidebarOpen` signal for mobile
-- [ ] **2.** Show mobile backdrop when sidebar is open
-- [ ] **3.** Create `MainLayout.module.scss` — `.layout`, `.main`, `.content` (with custom scrollbar), `.backdrop` (hidden on desktop)
+- [x] **1.** Create `src/layouts/MainLayout.tsx` with a `sidebarOpen` signal for mobile
+- [x] **2.** Show mobile backdrop when sidebar is open
+- [x] **3.** Create `MainLayout.module.scss` — `.layout`, `.main`, `.content` (with custom scrollbar), `.backdrop` (hidden on desktop)
 
 ### Sidebar
 
-- [ ] **4.** Create `src/layouts/Sidebar.tsx`
-- [ ] **5.** Define the 8 nav items: Табло / Добави кола / Всички коли (exact match) / Поправки / Плащания / Отчети / Служители / Добави служител — with Lucide icons
-- [ ] **6.** Use `<A>` from `@solidjs/router` for nav links + `useLocation` for active state
-- [ ] **7.** Active state logic: exact match for `/`, startsWith for others
-- [ ] **8.** Render the user avatar + name + role from `auth.user` in the footer
-- [ ] **9.** Create `Sidebar.module.scss` — `.sidebar` (240px sticky), right-edge cyan glow via `::after`, brand block, nav items, active state with left bar `::before`
+- [x] **4.** Create `src/layouts/Sidebar.tsx`
+- [x] **5.** Define the 8 nav items: Табло / Добави кола / Всички коли (exact match) / Поправки / Плащания / Отчети / Служители / Добави служител — with Lucide icons
+- [x] **6.** Use `<A>` from `@solidjs/router` for nav links + `useLocation` for active state
+- [x] **7.** Active state logic: exact match for `/`, startsWith for others
+- [x] **8.** Render the user avatar + name + role from `auth.user` in the footer
+- [x] **9.** Create `Sidebar.module.scss` — `.sidebar` (240px sticky), right-edge cyan glow via `::after`, brand block, nav items, active state with left bar `::before`
 
 ### Header
 
-- [ ] **10.** Create `src/layouts/Header.tsx`
-- [ ] **11.** Build the breadcrumbs map (route path → Bulgarian label)
-- [ ] **12.** Left section: hamburger menu (mobile only), back button (hidden on `/`), breadcrumb text
-- [ ] **13.** Center section: search input with magnifying glass icon
-- [ ] **14.** Right section: "Нова поправка" CoreButton, notification bell, user avatar
-- [ ] **15.** Create `Header.module.scss` — `.header` (60px sticky), icon buttons, search input pill
+- [x] **10.** Create `src/layouts/Header.tsx`
+- [x] **11.** Build the breadcrumbs map (route path → Bulgarian label)
+- [x] **12.** Left section: hamburger menu (mobile only), back button (hidden on `/`), breadcrumb text
+- [x] **13.** Center section: search input with magnifying glass icon
+- [x] **14.** Right section: "Нова поправка" CoreButton, notification bell, user avatar
+- [x] **15.** Create `Header.module.scss` — `.header` (60px sticky), icon buttons, search input pill
 
 ---
 
 ## Verification
 
-- [ ] Sidebar width is exactly 240px
-- [ ] Header height is exactly 60px
-- [ ] Right edge of sidebar shows the cyan glow gradient
-- [ ] Active nav item has the cyan left-bar + cyan text + cyan-tinted background
-- [ ] Active state highlights `/repairs` when on `/repairs/add` (parent match)
-- [ ] `/` (exact match) does NOT highlight while on any other route
-- [ ] Header breadcrumb updates as you navigate
-- [ ] Back button is hidden on `/` and visible elsewhere
-- [ ] Mobile: hamburger toggles sidebar via the backdrop
-- [ ] Avatar shows the uppercase first letter of `auth.user.username`
+- [x] Sidebar width is exactly 240px — code-verified: `width: $sidebar-width` where the var is `240px`
+- [x] Header height is exactly 60px — code-verified: `height: $header-height` (`60px`)
+- [x] Right edge of sidebar shows the cyan glow gradient — code-verified in `Sidebar.module.scss::after`
+- [x] Active nav item has the cyan left-bar + cyan text + cyan-tinted background — code-verified: `.item--active` + `.activeBar`
+- [x] Active state highlights `/repairs` when on `/repairs/add` (parent match) — code-verified: `isActive` does `location.pathname.startsWith(to + '/')` for non-exact items
+- [x] `/` (exact match) does NOT highlight elsewhere — code-verified: `exact: true` triggers exact-equality branch
+- [x] Header breadcrumb updates as you navigate — code-verified: `breadcrumb = () => BREADCRUMBS[location.pathname]` is reactive
+- [x] Back button is hidden on `/` and visible elsewhere — code-verified: `<Show when={canGoBack()}>` where `canGoBack = () => location.pathname !== '/'`
+- [ ] Mobile: hamburger toggles sidebar via the backdrop _(requires browser at narrow viewport)_
+- [x] Avatar shows the uppercase first letter of `auth.user.username` — code-verified: `{auth.user?.username?.[0] ?? '?'}` + CSS `text-transform: uppercase`
 
 ---
 

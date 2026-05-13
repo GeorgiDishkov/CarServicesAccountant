@@ -19,24 +19,24 @@ Build TanStack Solid Query hooks for all repair endpoints.
 
 ## Implementation Steps
 
-- [ ] **1.** Create `src/features/api/repair.ts`
-- [ ] **2.** Implement `useRepairs(params)` — `GET /repair?page=...&limit=...`
-- [ ] **3.** Implement `useRepair(repairID)` — `GET /repair/:repairID` (returns repair + parts)
-- [ ] **4.** Implement `useCreateRepair()` — `POST /repair/:carID` (note: `carID` in URL, not body), invalidates `['repairs']`
-- [ ] **5.** Implement `useUpdateRepair()` — `PATCH /repair/:repairID`, invalidates `['repairs']` and `['repairs', id]`
-- [ ] **6.** Implement `useFinishRepair()` — `POST /repair/finished/:repairID` (separate from update — marks completion)
-- [ ] **7.** Implement `useDeleteRepair()` — `DELETE /repair/:repairID`
-- [ ] **8.** Implement `useBulkUpdateRepairs()` — `POST /repairs/updates` (batch endpoint)
+- [x] **1.** Create `src/features/api/repair.ts`
+- [x] **2.** Implement `useRepairs(params)` — `GET /repair?page=...&limit=...`
+- [x] **3.** Implement `useRepair(repairID)` — `GET /repair/:repairID` (returns repair + parts)
+- [x] **4.** Implement `useCreateRepair()` — `POST /repair/:carID` (note: `carID` in URL, not body), invalidates `['repairs']`
+- [x] **5.** Implement `useUpdateRepair()` — `PATCH /repair/:repairID`, invalidates `['repairs']` and `['repairs', id]`
+- [x] **6.** Implement `useFinishRepair()` — `POST /repair/finished/:repairID` (separate from update — marks completion)
+- [x] **7.** Implement `useDeleteRepair()` — `DELETE /repair/:repairID`
+- [x] **8.** Implement `useBulkUpdateRepairs()` — `POST /repairs/updates` (batch endpoint)
 
 ---
 
 ## Verification
 
-- [ ] `npx tsc --noEmit` runs clean
-- [ ] All seven hooks export and are properly typed
-- [ ] `useRepair` returns `{ repair, parts }` (not just the repair)
-- [ ] `useCreateRepair` accepts `{ carID, ...body }` and puts `carID` in the URL
-- [ ] `useFinishRepair` is distinct from `useUpdateRepair` (different URLs)
+- [x] `npx tsc --noEmit` runs clean
+- [x] All seven hooks export and are properly typed (`useRepairs`, `useRepair`, `useCreateRepair`, `useUpdateRepair`, `useFinishRepair`, `useDeleteRepair`, `useBulkUpdateRepairs`)
+- [x] `useRepair` returns `{ repair, parts }` — code-verified: typed as `{ data: { repair: Repair; parts: Part[] } }`
+- [x] `useCreateRepair` accepts `{ carID, ...body }` and puts `carID` in the URL — code-verified: `` `repair/${carID}` ``
+- [x] `useFinishRepair` is distinct from `useUpdateRepair` — code-verified: `POST repair/finished/:id` vs `PATCH repair/:id`
 
 ---
 

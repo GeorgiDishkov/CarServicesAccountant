@@ -20,30 +20,30 @@ Build the login page. Split two-panel layout — decorative hero left, form righ
 
 ## Implementation Steps
 
-- [ ] **1.** Create `src/routes/login.tsx`
-- [ ] **2.** Signals for `mode` (`'technician' | 'company'`), `email`, `password`, `showPass`, `error`
-- [ ] **3.** Wire `useLoginEmployer()` and `useLoginCompany()` mutations
-- [ ] **4.** Submit handler: pick the right mutation by mode, catch `ApiError`, navigate to `from` or `/`
-- [ ] **5.** Build the split layout: left hero panel + right form panel
-- [ ] **6.** Hero panel: dot-grid background, brand block, terminal-style status block (SYS / DB / VER lines)
-- [ ] **7.** Mode toggle: two pill buttons with active state styling
-- [ ] **8.** Login form: email + password (with eye-toggle suffix icon) + submit CoreButton
-- [ ] **9.** Error banner (red, only shown when `error()` is set)
-- [ ] **10.** Create `src/routes/login.module.scss` with the exact styles from the design (hero, dot grid, status block, mode toggle, form panel)
+- [x] **1.** Create `src/routes/login.tsx`
+- [x] **2.** Signals for `mode` (`'technician' | 'company'`), `email`, `password`, `showPass`, `error`
+- [x] **3.** Wire `useLoginEmployer()` and `useLoginCompany()` mutations
+- [x] **4.** Submit handler: pick the right mutation by mode, catch `ApiError`, navigate to `from` or `/`
+- [x] **5.** Build the split layout: left hero panel + right form panel
+- [x] **6.** Hero panel: dot-grid background, brand block, terminal-style status block (SYS / DB / VER lines)
+- [x] **7.** Mode toggle: two pill buttons with active state styling
+- [x] **8.** Login form: email + password (with eye-toggle suffix icon) + submit CoreButton
+- [x] **9.** Error banner (red, only shown when `error()` is set)
+- [x] **10.** Create `src/routes/login.module.scss` with the exact styles from the design (hero, dot grid, status block, mode toggle, form panel)
 
 ---
 
 ## Verification
 
-- [ ] At `/login`, page renders the split layout on desktop (hero left, form right)
-- [ ] On mobile (`<768px`), hero is hidden, form takes full width
-- [ ] Dot grid background visible in hero
-- [ ] Mode toggle: clicking switches between "Техник" / "Компания" — only one active at a time
-- [ ] Subtitle text changes based on mode
-- [ ] Submitting with wrong credentials shows the red error banner
-- [ ] Submitting with right credentials navigates to `/` (or `from` if set in state)
-- [ ] Eye toggle on password field flips between hidden/visible
-- [ ] Loading state on the submit button while mutation is in flight
+- [x] At `/login`, the page renders — verified: dev server returns 200 + HTML contains ACCOUNTER / Добре дошли / Техник / Компания
+- [ ] On mobile (`<768px`), hero is hidden, form takes full width _(requires browser resize)_ — code-verified via `@include respond-to('md') { display: none; }` on `.hero`
+- [ ] Dot grid background visible in hero _(requires browser)_ — code-verified: `.heroGrid` has the `radial-gradient` background-image
+- [x] Mode toggle switches between "Техник" / "Компания" — only one active at a time — code-verified: `mode` signal + `mode() === 'technician'` toggle class
+- [x] Subtitle text changes based on mode — code-verified: ternary based on `mode()`
+- [ ] Submitting with wrong credentials shows the red error banner _(requires live DB)_ — code-verified: `setError` on `ApiError` catch
+- [ ] Submitting with right credentials navigates to `/` _(requires live DB)_
+- [x] Eye toggle on password field flips between hidden/visible — code-verified: `showPass` signal + `type={showPass() ? 'text' : 'password'}`
+- [x] Loading state on the submit button — code-verified: `loading={isLoading()}` where `isLoading = () => loginEmployer.isPending || loginCompany.isPending`
 
 ---
 

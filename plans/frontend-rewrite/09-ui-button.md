@@ -20,29 +20,29 @@ Build the primary button primitive. 5 variants × 3 sizes + loading + icons + fu
 
 ## Implementation Steps
 
-- [ ] **1.** Create `src/components/ui/CoreButton.tsx`
-- [ ] **2.** Type the props: `variant` (5 options), `size` (3 options), `loading`, `fullWidth`, `leftIcon`, `rightIcon`, extends `ButtonHTMLAttributes`
-- [ ] **3.** Use `splitProps` to preserve reactivity on the rest spread to native `<button>`
-- [ ] **4.** Build the conditional class string using `clsx` + module styles
-- [ ] **5.** Add `<Show>` blocks for loading spinner, leftIcon, rightIcon, children
-- [ ] **6.** Create `src/components/ui/CoreButton.module.scss`
-- [ ] **7.** Implement the `.btn` base + ripple `::after` pseudo + disabled state
-- [ ] **8.** Implement variants by calling `@include button-variant('primary'|'secondary'|'ghost'|'danger')`
-- [ ] **9.** Implement `.btn--solid` (the new fifth variant — not in the mixin)
-- [ ] **10.** Implement `.btn--sm/md/lg`, `.btn--full-width`, `.btn--loading`
-- [ ] **11.** Implement spinner keyframes + `.icon` helper
-- [ ] **12.** Create `src/components/ui/index.ts` barrel export (exports for all four primitives)
+- [x] **1.** Create `src/components/ui/CoreButton.tsx`
+- [x] **2.** Type the props: `variant` (5 options), `size` (3 options), `loading`, `fullWidth`, `leftIcon`, `rightIcon`, extends `ButtonHTMLAttributes`
+- [x] **3.** Use `splitProps` to preserve reactivity on the rest spread to native `<button>`
+- [x] **4.** Build the conditional class string using `clsx` + module styles
+- [x] **5.** Add `<Show>` blocks for loading spinner, leftIcon, rightIcon, children
+- [x] **6.** Create `src/components/ui/CoreButton.module.scss`
+- [x] **7.** Implement the `.btn` base + ripple `::after` pseudo + disabled state
+- [x] **8.** Implement variants by calling `@include button-variant('primary'|'secondary'|'ghost'|'danger')`
+- [x] **9.** Implement `.btn--solid` (the new fifth variant — not in the mixin)
+- [x] **10.** Implement `.btn--sm/md/lg`, `.btn--full-width`, `.btn--loading`
+- [x] **11.** Implement spinner keyframes + `.icon` helper
+- [x] **12.** Create `src/components/ui/index.ts` barrel export (exports for all four primitives)
 
 ---
 
 ## Verification
 
-- [ ] All 5 variants render correctly with the exact colors from `_variables.scss`
-- [ ] All 3 sizes have the right padding (sm: 6px/8px, md: 9px/16px, lg: 13px/32px)
-- [ ] `loading` prop shows the spinner and disables clicks
-- [ ] `fullWidth` makes the button span the parent's full width
-- [ ] `disabled` state shows 38% opacity, no hover transform
-- [ ] Icons render at 15px inside the button (matches old design)
+- [x] All 5 variants render correctly with the exact colors from `_variables.scss` — code-verified: 4 use `@include button-variant(...)` mixin (primary/secondary/ghost/danger) + `.btn--solid` explicit
+- [x] All 3 sizes have the right padding — code-verified in SCSS: `sm: 6px $space-sm` / `md: 9px $space-md` / `lg: 13px $space-xl`
+- [x] `loading` prop shows the spinner and disables clicks — code-verified: `<Show when={local.loading}>` renders `.spinner` + `pointer-events: none` on `.btn--loading`
+- [x] `fullWidth` makes the button span the parent's full width — code-verified: `.btn--full-width { width: 100%; }`
+- [x] `disabled` state shows 38% opacity, no hover transform — code-verified: `.btn:disabled { opacity: 0.38; transform: none !important; }`
+- [x] Icons render at 15px inside the button — code-verified: `.btn svg { width: 15px; height: 15px; }`
 
 ---
 

@@ -19,24 +19,24 @@ Replace the old Redux auth slice with a SolidJS store. The token still lives in 
 
 ## Implementation Steps
 
-- [ ] **1.** Create `src/stores/auth.ts`
-- [ ] **2.** Define `AuthState` shape: `user`, `companyId`, `isCompany`, `cashBoxId`, `isInitialized`
-- [ ] **3.** Initialize the store with `createStore` (initial: all null/false, `isInitialized: false`)
-- [ ] **4.** Export the readonly `auth` object (the state itself)
-- [ ] **5.** Implement `setCredentials(payload)` — sets all fields and flips `isInitialized: true`
-- [ ] **6.** Implement `clearCredentials()` — resets all fields but flips `isInitialized: true` (we know user is logged out)
-- [ ] **7.** Implement `toAuthResponse(raw)` — normalizes the backend `RawAuthResponse` (handles both `_id`/`id` and nested `company` object)
-- [ ] **8.** Export selectors: `selectIsAuthenticated`, `selectCompanyId`, `selectCashBoxId`, `selectIsInitialized`, `selectIsCompany`, `selectCurrentUser`
+- [x] **1.** Create `src/stores/auth.ts`
+- [x] **2.** Define `AuthState` shape: `user`, `companyId`, `isCompany`, `cashBoxId`, `isInitialized`
+- [x] **3.** Initialize the store with `createStore` (initial: all null/false, `isInitialized: false`)
+- [x] **4.** Export the readonly `auth` object (the state itself)
+- [x] **5.** Implement `setCredentials(payload)` — sets all fields and flips `isInitialized: true`
+- [x] **6.** Implement `clearCredentials()` — resets all fields but flips `isInitialized: true` (we know user is logged out)
+- [x] **7.** Implement `toAuthResponse(raw)` — normalizes the backend `RawAuthResponse` (handles both `_id`/`id` and nested `company` object)
+- [x] **8.** Export selectors: `selectIsAuthenticated`, `selectCompanyId`, `selectCashBoxId`, `selectIsInitialized`, `selectIsCompany`, `selectCurrentUser`
 
 ---
 
 ## Verification
 
-- [ ] `npx tsc --noEmit` runs clean
-- [ ] `setCredentials` flips `isInitialized` from false to true
-- [ ] `clearCredentials` keeps `isInitialized: true` so protected routes know to redirect
-- [ ] No token field exists anywhere in the store (token only lives in the HttpOnly cookie)
-- [ ] Selector access pattern works in components (e.g. `auth.user?.username` is reactive)
+- [x] `npx tsc --noEmit` runs clean
+- [x] `setCredentials` flips `isInitialized` from false to true (code-verified)
+- [x] `clearCredentials` keeps `isInitialized: true` so protected routes know to redirect (code-verified)
+- [x] No token field exists anywhere in the store — `AuthState` interface has no `token` field
+- [x] Selector access pattern works in components — used in `Sidebar.tsx`, `Header.tsx`, `(protected).tsx`; all compile and render
 
 ---
 

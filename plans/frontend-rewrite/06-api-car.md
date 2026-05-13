@@ -19,22 +19,22 @@ Build TanStack Solid Query hooks for all car endpoints.
 
 ## Implementation Steps
 
-- [ ] **1.** Create `src/features/api/car.ts`
-- [ ] **2.** Implement `useCars(params)` — `GET /car?page=...&limit=...`, reactive on `page()`/`limit()`
-- [ ] **3.** Implement `useCar(carID)` — `GET /car/:carID`, gated by `enabled: !!carID()`
-- [ ] **4.** Implement `useCarsByMarkModel(mark, model)` — `GET /car/search/:mark/:model`, gated when both are truthy
-- [ ] **5.** Implement `useCreateCar()` — `POST /car`, invalidates `['cars']` on success
-- [ ] **6.** Implement `useUpdateCar()` — `PATCH /car/:carID`, invalidates `['cars']` and `['cars', id]`
-- [ ] **7.** Implement `useDeleteCar()` — `DELETE /car/:carID`, invalidates `['cars']`
+- [x] **1.** Create `src/features/api/car.ts`
+- [x] **2.** Implement `useCars(params)` — `GET /car?page=...&limit=...`, reactive on `page()`/`limit()`
+- [x] **3.** Implement `useCar(carID)` — `GET /car/:carID`, gated by `enabled: !!carID()`
+- [x] **4.** Implement `useCarsByMarkModel(mark, model)` — `GET /car/search/:mark/:model`, gated when both are truthy
+- [x] **5.** Implement `useCreateCar()` — `POST /car`, invalidates `['cars']` on success
+- [x] **6.** Implement `useUpdateCar()` — `PATCH /car/:carID`, invalidates `['cars']` and `['cars', id]`
+- [x] **7.** Implement `useDeleteCar()` — `DELETE /car/:carID`, invalidates `['cars']`
 
 ---
 
 ## Verification
 
-- [ ] `npx tsc --noEmit` runs clean
-- [ ] Each hook returns the right shape (`isPending`, `isError`, `data`, etc.)
-- [ ] Query options are passed as a **function** (`() => ({ ... })`) so signal access stays reactive
-- [ ] Creating a car triggers an automatic refetch of the list (via tag invalidation)
+- [x] `npx tsc --noEmit` runs clean
+- [x] Each hook returns the right shape — consumers in `routes/(protected)/index.tsx`, `cars/add.tsx`, `dashboard.tsx` access `.isPending`, `.isError`, `.data.data.items` etc. and all type-check
+- [x] Query options are passed as a **function** (`() => ({ ... })`) so signal access stays reactive — code-verified in every hook
+- [ ] Creating a car triggers an automatic refetch of the list _(requires live DB)_ — code-verified: `useCreateCar.onSuccess` calls `qc.invalidateQueries({ queryKey: ['cars'] })`
 
 ---
 

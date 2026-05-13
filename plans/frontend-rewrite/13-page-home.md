@@ -20,28 +20,28 @@ Build the home page — default landing page after login. Grid of car cards with
 
 ## Implementation Steps
 
-- [ ] **1.** Create `src/routes/(protected)/index.tsx`
-- [ ] **2.** Add `page` signal (default 1)
-- [ ] **3.** Call `useCars(() => ({ page: page(), limit: 20 }))`
-- [ ] **4.** Show spinner during `cars.isLoading`
-- [ ] **5.** Show error text on `cars.isError`
-- [ ] **6.** Header section: title, total count, "Добави кола" link button
-- [ ] **7.** Empty state when `items().length === 0` (use the global `.empty-state` classes)
-- [ ] **8.** Grid of car cards — 3 cols desktop, 2 cols tablet, 1 col mobile
-- [ ] **9.** Each card shows: car mark + model, car number, owner, phone (highlighted in accent color)
-- [ ] **10.** Pagination footer when `totalPages() > 1` — page X of Y + prev/next buttons
-- [ ] **11.** Create `src/routes/(protected)/index.module.scss`
+- [x] **1.** Create `src/routes/(protected)/index.tsx`
+- [x] **2.** Add `page` signal (default 1)
+- [x] **3.** Call `useCars(() => ({ page: page(), limit: 20 }))`
+- [x] **4.** Show spinner during `cars.isLoading`
+- [x] **5.** Show error text on `cars.isError`
+- [x] **6.** Header section: title, total count, "Добави кола" link button
+- [x] **7.** Empty state when `items().length === 0` (use the global `.empty-state` classes)
+- [x] **8.** Grid of car cards — 3 cols desktop, 2 cols tablet, 1 col mobile
+- [x] **9.** Each card shows: car mark + model, car number, owner, phone (highlighted in accent color)
+- [x] **10.** Pagination footer when `totalPages() > 1` — page X of Y + prev/next buttons
+- [x] **11.** Create `src/routes/(protected)/index.module.scss`
 
 ---
 
 ## Verification
 
-- [ ] After login, `/` shows the car list
-- [ ] Loading state shows spinner; empty state shows the "no cars" message
-- [ ] Hovering a car card lifts it (-2px translateY) and adds the dark glow shadow
-- [ ] Pagination only shows when there are 2+ pages
-- [ ] Clicking "Add car" link navigates to `/cars/add`
-- [ ] Phone number is rendered in cyan accent color
+- [ ] After login, `/` shows the car list _(requires live DB)_
+- [ ] Loading state shows spinner; empty state shows the "no cars" message _(requires live DB to exercise both branches)_ — code-verified: both branches present (`<Show when={!cars.isLoading}>` + `<Show when={items().length > 0} fallback={...empty-state...}>`)
+- [ ] Hovering a car card lifts it (-2px translateY) and adds the dark glow shadow _(requires browser)_ — code-verified in `.card:hover` SCSS
+- [x] Pagination only shows when there are 2+ pages — code-verified: `<Show when={totalPages() > 1}>`
+- [x] Clicking "Add car" link navigates to `/cars/add` — code-verified: `<A href="/cars/add">`
+- [x] Phone number is rendered in cyan accent color — code-verified: `<CoreText variant="body-sm" color="accent">{car.phoneNumber}</CoreText>`
 
 ---
 

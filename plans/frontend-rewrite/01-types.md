@@ -19,20 +19,20 @@ Create all shared TypeScript interfaces. Domain models, API payloads, auth types
 
 ## Implementation Steps
 
-- [ ] **1.** Create `src/types/index.ts`
-- [ ] **2.** Add domain models: `Company`, `Employer`, `Car`, `Part`, `Repair`, `CashBox`
-- [ ] **3.** Add auth types: `AuthUser`, `RawAuthResponse`, `AuthResponse`
-- [ ] **4.** Add the generic `PaginatedResponse<T>` (covers `data` / `repairs` / `employers` / `items` field variants)
-- [ ] **5.** Add request payload types (`LoginPayload`, `CreateCarPayload`, `UpdateCarPayload`, `CreateRepairPayload`, `UpdateRepairPayload`, `FinishRepairPayload`, `UpdateEmployerPayload`, `UpdateCashBoxPayload`)
-- [ ] **6.** Add `ListParams` query type
+- [x] **1.** Create `src/types/index.ts`
+- [x] **2.** Add domain models: `Company`, `Employer`, `Car`, `Part`, `Repair`, `CashBox`
+- [x] **3.** Add auth types: `AuthUser`, `RawAuthResponse`, `AuthResponse`
+- [x] **4.** Add the generic `PaginatedResponse<T>` (covers `data` / `repairs` / `employers` / `items` field variants)
+- [x] **5.** Add request payload types (`LoginPayload`, `CreateCarPayload`, `UpdateCarPayload`, `CreateRepairPayload`, `UpdateRepairPayload`, `FinishRepairPayload`, `UpdateEmployerPayload`, `UpdateCashBoxPayload`)
+- [x] **6.** Add `ListParams` query type
 
 ---
 
 ## Verification
 
-- [ ] `npx tsc --noEmit` runs clean
-- [ ] Every interface exported (no default exports)
-- [ ] No runtime code — pure type declarations
+- [x] `npx tsc --noEmit` runs clean
+- [x] Every interface exported (no default exports)
+- [x] No runtime code — pure type declarations
 
 ---
 

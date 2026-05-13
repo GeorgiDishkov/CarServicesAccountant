@@ -25,23 +25,23 @@ This is the single transport layer used by every TanStack Query mutation/query.
 
 ## Implementation Steps
 
-- [ ] **1.** Create `src/lib/api.ts`
-- [ ] **2.** Define and export the `ApiError` class (extends Error, holds `status` + `data`)
-- [ ] **3.** Build `rawRequest(path, opts)` — internal fetch helper that injects `Content-Type`, `credentials: 'include'`, and `x-company-id` from the auth store
-- [ ] **4.** Build the main `apiFetch<T>(path, opts)` function
-- [ ] **5.** Implement the 401 retry logic: on 401 (except when calling `/auth/protection` itself), call `/auth/protection`, if it succeeds set credentials + retry the original, else clear credentials
-- [ ] **6.** Parse JSON response and throw `ApiError` for non-2xx responses
-- [ ] **7.** Export the `api` convenience object with `get`, `post`, `patch`, `delete` methods
+- [x] **1.** Create `src/lib/api.ts`
+- [x] **2.** Define and export the `ApiError` class (extends Error, holds `status` + `data`)
+- [x] **3.** Build `rawRequest(path, opts)` — internal fetch helper that injects `Content-Type`, `credentials: 'include'`, and `x-company-id` from the auth store
+- [x] **4.** Build the main `apiFetch<T>(path, opts)` function
+- [x] **5.** Implement the 401 retry logic: on 401 (except when calling `/auth/protection` itself), call `/auth/protection`, if it succeeds set credentials + retry the original, else clear credentials
+- [x] **6.** Parse JSON response and throw `ApiError` for non-2xx responses
+- [x] **7.** Export the `api` convenience object with `get`, `post`, `patch`, `delete` methods
 
 ---
 
 ## Verification
 
-- [ ] `npx tsc --noEmit` runs clean
-- [ ] In the browser dev tools, a request shows `Cookie: token=...` going out (after login)
-- [ ] In the browser dev tools, a request shows `x-company-id` header going out
-- [ ] A failed login throws an `ApiError` that components can catch with `err instanceof ApiError`
-- [ ] Hitting a 401 endpoint triggers exactly one extra request to `/auth/protection` (verify in Network tab)
+- [x] `npx tsc --noEmit` runs clean
+- [ ] In the browser dev tools, a request shows `Cookie: token=...` going out (after login) _(requires live login)_
+- [ ] In the browser dev tools, a request shows `x-company-id` header going out _(requires live login)_
+- [x] A failed login throws an `ApiError` that components can catch with `err instanceof ApiError` (used in `routes/login.tsx`, `cars/add.tsx`, `repairs/add.tsx`, `employees/add.tsx`)
+- [ ] Hitting a 401 endpoint triggers exactly one extra request to `/auth/protection` _(requires browser network tab)_
 
 ---
 
